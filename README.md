@@ -122,6 +122,7 @@ Paste [prompts/about-me.md](prompts/about-me.md) above any prompt so the assista
 |---|---|
 | [git-branch-workflow](rules/git-branch-workflow.md) | `main` deploys to production |
 | [responsive-overlap-check](rules/responsive-overlap-check.md) | Any front-end project |
+| [spacing-by-grouping](rules/spacing-by-grouping.md) | Any front-end project |
 | [model-by-task](rules/model-by-task.md) | Projects that use subagents |
 | [kill-by-pid](rules/kill-by-pid.md) | Projects with dev servers |
 | [remove-unreliable-features](rules/remove-unreliable-features.md) | Data-driven products |

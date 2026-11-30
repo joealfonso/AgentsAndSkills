@@ -6,6 +6,7 @@ Paste-ready blocks for a project's CLAUDE.md. Each one came from a real mistake 
 |---|---|
 | [git-branch-workflow](git-branch-workflow.md) | `main` deploys to production |
 | [responsive-overlap-check](responsive-overlap-check.md) | The project has a front end |
+| [spacing-by-grouping](spacing-by-grouping.md) | The project has a front end |
 | [model-by-task](model-by-task.md) | The project uses subagents |
 | [kill-by-pid](kill-by-pid.md) | The project runs dev servers |
 | [remove-unreliable-features](remove-unreliable-features.md) | The product is built on derived data |
