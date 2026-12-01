@@ -52,7 +52,7 @@
     {
       "name": "bank-guide",
       "source": "./plugins/bank-guide",
-      "description": "Install this one globally. Start a coding project or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo."
+      "description": "Install this one globally. Start a coding or design project, or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo."
     },
     {
       "name": "dev-team",

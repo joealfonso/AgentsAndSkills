@@ -1,6 +1,6 @@
 ---
 name: bank-guide
-description: Use when Joseph starts a new coding or building project, says "set up this repo" or "/start", asks what agents, skills or plugins he has, asks which agent should do a job, or can't remember what the bank holds. Picks the plugin kit for the project type and enables it in the repo's .claude/settings.json.
+description: Use when Joseph starts a new coding, building, design or research project, says "set up this repo" or "/start", asks what agents, skills or plugins he has, asks which agent should do a job, or can't remember what the bank holds. Picks the plugin kit for the project type and enables it in the repo's .claude/settings.json.
 ---
 
 # Bank guide
@@ -8,7 +8,7 @@ description: Use when Joseph starts a new coding or building project, says "set 
 The bank is the `joseph-alfonso` plugin marketplace (joealfonso/AgentsAndSkills). Next to this file:
 
 - `catalog.md`: every plugin, agent and skill, plus the kit to enable for each project type. Search it first.
-- `templates/`: starting files, including `CLAUDE.md`.
+- `templates/`: starting files, including `CLAUDE.md` for coding repos and `design-CLAUDE.md` for design or research repos.
 
 ## If he asks what he has, or which agent fits a job
 
@@ -38,11 +38,11 @@ Search `catalog.md` for words from the question. Answer with the name, the plugi
 
 Add one `"<plugin>@joseph-alfonso": true` line per plugin in the kit. Tell him to restart the session so the plugins load.
 
-Then make sure `.gitignore` has these lines, adding only the missing ones: `.env`, `.env.*`, `.claude/settings.local.json`, `_archive/` (where guardrails moves deleted files), and `node_modules/` if the project uses npm.
-4. **CLAUDE.md.** The "How to work here" section is what tells the main session who builds and who reviews, so every coding repo needs it.
-   - No CLAUDE.md: offer `templates/CLAUDE.md` and fill in the stack and commands from the repo.
-   - A CLAUDE.md without a "How to work here" section: offer to add only that section from the template. Show it first and change nothing else in the file.
-   - A CLAUDE.md that already has one: leave it alone.
+Then make sure `.gitignore` has these lines, adding only the missing ones: `.env`, `.env.*`, `.claude/settings.local.json`, `_archive/` (where guardrails moves deleted files), `node_modules/` if the project uses npm, and for the "Design or research work" kit, the folder that holds raw research (recordings, transcripts, participants' names): `research/raw/`, or the repo's own path if it already keeps them somewhere. Run `git ls-files` on that folder. If anything in it is already tracked, say so, since `.gitignore` won't untrack it.
+4. **CLAUDE.md.** The "How to work here" section is what tells the main session who makes the work and who checks it. Use `templates/design-CLAUDE.md` for the "Design or research work" kit and `templates/CLAUDE.md` for the coding kits (Any coding project, Game, Web app or site, AI feature). Skip this step for Job search and Daily routines.
+   - No CLAUDE.md: offer the template and fill in what the repo already shows: the stack and commands for code, the project and its existing folders for design. Where the repo already has a research or raw folder, use its path instead of the template's.
+   - A CLAUDE.md without a "How to work here" section: offer to add only that section from the template. For the design template, also add "Where things live" (the routing points at it) and the research lines from "Boundaries". Show it first and change nothing else in the file.
+   - A CLAUDE.md that already has one: leave it alone, unless the kit is "Design or research work" and the section routes to dev-team agents (engineer, code-reviewer). Then say so and offer to swap in the design version.
 5. **Commit it.** Put `.claude/settings.json`, `.gitignore` and CLAUDE.md on a branch and commit them. Cloud and remote sessions clone the repo, so a file that only exists on this machine gives them no plugins, hooks or routing. If `.claude/` is in `.gitignore`, say so and ask before changing it.
 
 ## What lives where

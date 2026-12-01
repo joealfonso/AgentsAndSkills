@@ -7,7 +7,7 @@ My bank of AI skills, personas, agents and working rules. Everything here is pla
 You don't need to browse this repo. There are two front doors, and you can install both:
 
 - **Design, research or career work:** `design-guide`. Describe what you need and it picks the resource.
-- **A code repo:** `bank-guide`, then `/start` in the repo. See [starting a coding project](#claude-code-starting-a-coding-project).
+- **Setting up a repo, coding or design:** `bank-guide`, then `/start` in the repo. See [starting a project](#claude-code-starting-a-project).
 
 For design work, install `design-guide` and describe what you need the way you'd ask a colleague:
 
@@ -32,7 +32,7 @@ The guide works out where you are in the work, names the one thing that's missin
 | [`personas/`](personas) | 21 critique and rehearsal personas, one file each | Paste one into any chat, or use the `review-as` skill |
 | [`rules/`](rules) | Reusable CLAUDE.md snippets learned the hard way | Copy the block into a project's CLAUDE.md |
 | [`claude-code/`](claude-code) | Notes and patterns for running Claude Code, what keeps its prompt cache intact, and how my setup compares | Read before changing hooks, memory or workflow, or building an agent on the API |
-| [`templates/`](templates) | CLAUDE.md starter, notes on writing specs, a service blueprint, and a rainbow spreadsheet for usability studies | Copy into a new project or doc |
+| [`templates/`](templates) | CLAUDE.md starters for coding and design repos, notes on writing specs, a service blueprint, and a rainbow spreadsheet for usability studies | Copy into a new project or doc |
 | [`prompts/`](prompts) | 82 career prompts across 14 areas, plus a context block about me | Fill in the brackets and paste, or use the `prompt-library` skill |
 | [`examples/`](examples) | Sample outputs from a review skill and a persona, on two made-up specs | See what you get before installing anything |
 | [`tools/`](tools) | Interactive HTML versions of the design review frameworks | Use them live at [josephalfonso.com/AgentsAndSkills/tools](https://josephalfonso.com/AgentsAndSkills/tools/), or browse the whole bank by stage: [STAGES.md](STAGES.md) |
@@ -140,9 +140,9 @@ Three of these are enforced by the `guardrails` plugin instead, since a rule in 
 /plugin install review-personas@joseph-alfonso
 ```
 
-Plugins: `design-guide` (start here for design work), `bank-guide` (start here for coding), `writing`, `review-personas`, `design-review`, `prompt-library`, `dev-team`, `game-team`, `web-team`, `ai-team`, `job-search`, `daily-ops`, `guardrails`. Install only what a machine needs. `/plugin marketplace update joseph-alfonso` pulls new changes. When you change a plugin, bump the `version` in its `plugin.json`, or machines that already installed it may keep the cached copy.
+Plugins: `design-guide` (start here for design work), `bank-guide` (start here to set up a repo), `writing`, `review-personas`, `design-review`, `prompt-library`, `dev-team`, `game-team`, `web-team`, `ai-team`, `job-search`, `daily-ops`, `guardrails`. Install only what a machine needs. `/plugin marketplace update joseph-alfonso` pulls new changes. When you change a plugin, bump the `version` in its `plugin.json`, or machines that already installed it may keep the cached copy.
 
-### Claude Code: starting a coding project
+### Claude Code: starting a project
 
 Each kind of rule lives where it can't be skipped:
 
@@ -150,7 +150,7 @@ Each kind of rule lives where it can't be skipped:
 |---|---|---|
 | Hooks (`guardrails`, user level) | Hard rules: kill by PID, archive instead of delete, confirm pushes to main | A hook runs every time, in every repo, set up or not |
 | `~/.claude/CLAUDE.md` ([template](templates/user-CLAUDE.md)) | Rules about me: voice, sourcing, no invented metrics | Loads in every session without being copied into each repo |
-| The repo's CLAUDE.md ([template](templates/CLAUDE.md)) | Routing (who specs, builds, reviews) and project facts | Loads every session in that repo. Short, so it gets followed |
+| The repo's CLAUDE.md ([coding](templates/CLAUDE.md) or [design](templates/design-CLAUDE.md) template) | Routing (who makes the work, who reviews it) and project facts | Loads every session in that repo. Short, so it gets followed |
 | The repo's `.claude/settings.json` | The plugin kit | Committed, so cloud sessions get the same agents and hooks |
 
 Install these once per machine, at user level:
@@ -167,7 +167,7 @@ Then copy [templates/user-CLAUDE.md](templates/user-CLAUDE.md) to `~/.claude/CLA
 
 With both guides at user level you never need to know where something lives. Ask in your own words, in any repo: "which agent checks accessibility?" goes to `bank-guide`, and "there's a prompt somewhere for asking for a referral" goes to `design-guide`.
 
-In a repo, run `/start` or just say what you're building. It picks a kit from [the catalog](plugins/bank-guide/skills/bank-guide/catalog.md), writes the `enabledPlugins` into that repo's `.claude/settings.json` (with `.env` files blocked from reads), adds the "How to work here" routing to CLAUDE.md (new or existing), fills in the `.gitignore` basics, and commits it all on a branch. It works the same on a brand-new repo and an old one, so there's no separate template repo to keep in sync. To change what a kit contains, edit `PROJECT_KITS` in `scripts/build.py`.
+In a repo, run `/start` or just say what you're building. It picks a kit from [the catalog](plugins/bank-guide/skills/bank-guide/catalog.md), writes the `enabledPlugins` into that repo's `.claude/settings.json` (with `.env` files blocked from reads), adds the "How to work here" routing to CLAUDE.md (new or existing), fills in the `.gitignore` basics, and commits it all on a branch. A design or research repo gets the "Design or research work" kit and [templates/design-CLAUDE.md](templates/design-CLAUDE.md) instead: where the brief, research and decision log live, which review runs before handoff, and `research/raw/` kept out of git. It works the same on a brand-new repo and an old one, so there's no separate template repo to keep in sync. To change what a kit contains, edit `PROJECT_KITS` in `scripts/build.py`.
 
 ### Claude Code: link straight from this checkout
 

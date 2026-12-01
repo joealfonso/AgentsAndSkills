@@ -4,6 +4,7 @@
 
 <!--
 What goes where (delete this comment once the file is filled in):
+- This is for coding repos. A design or research repo with no code uses design-CLAUDE.md instead.
 - Hard rules are hooks, not lines here. The guardrails plugin already blocks pattern kills, deletes
   (moves them to _archive/), git commands that discard work, and asks before a push to main.
   Don't paste kill-by-pid, archive-dont-delete or git-branch-workflow in here.

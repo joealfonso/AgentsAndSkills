@@ -11,6 +11,7 @@ From a fuzzy request to a shipped, defended decision.
 - [Problem Framing Brief](prompts/design-work/problem-framing-brief.md) · prompt · a new project lands, often as a solution request, and you need to frame the actual problem
 - [AI Pitch Reality Check](prompts/ai-product-design/ai-pitch-reality-check.md) · prompt · someone (or you) is proposing an AI feature and you want to test it before roadmap commitment
 - [Stakeholder Map](prompts/stakeholders-and-leadership/stakeholder-map.md) · prompt · starting a project with many people who can help or block it
+- [Design Project CLAUDE.md](templates/design-CLAUDE.md) · template · a design or research project needs agent instructions: where the brief, research and decisions live, and which review runs when
 - [Research-First Partner](personas/design-critique/research-first-partner.md) · rehearsal persona · early-stage problem framing, before any UI gets discussed
 
 ### 02 Research users
