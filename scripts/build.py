@@ -251,6 +251,7 @@ TOOL_FRAMEWORK = {
 TEMPLATE_USE = {
     "service-blueprint.md": "you're mapping a service by hand and want the blank structure the blueprint prompts use",
     "CLAUDE.md": "a new project needs agent instructions and you want a short starting point",
+    "design-CLAUDE.md": "a design or research project needs agent instructions: where the brief, research and decisions live, and which review runs when",
     "rainbow-spreadsheet/": "you're running a usability study and want one sheet for goals, participants, tasks and observations",
     "self-evaluation-log.md": "you review your own work with personas and want a record of which flags keep coming back",
 }
@@ -344,7 +345,7 @@ PROJECT_KITS = [
     ("Game", BASE_KIT + ["game-team"], "Adds art-director, artist and playtester. Needs DESIGN.md at the repo root and docs/ASSETS.md."),
     ("Web app or site", BASE_KIT + ["web-team", "design-review"], "Adds a11y-auditor and tech-writer, plus the design review card before build."),
     ("AI feature", BASE_KIT + ["ai-team", "design-review"], "Adds eval-writer, plus the AI design rubric and AI readiness review."),
-    ("Design or research work", ["design-guide", "design-review", "prompt-library", "review-personas", "writing"], "No coding agents. Prompts, frameworks and personas picked by stage."),
+    ("Design or research work", ["design-guide", "design-review", "prompt-library", "review-personas", "guardrails", "writing"], "No coding agents. Prompts, frameworks and personas picked by stage, with templates/design-CLAUDE.md for routing and research handling."),
     ("Job search", ["job-search", "prompt-library", "review-personas", "writing"], "Personal setup. Edit the Config section in each skill first."),
     ("Daily routines", ["daily-ops"], "Personal setup. Morning briefing and knowledge base cleanup."),
 ]

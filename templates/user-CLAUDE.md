@@ -25,4 +25,4 @@
 ## Working with agents
 
 - In a repo with the dev-team agents, engineer never reviews its own work: code-reviewer and test-writer check it.
-- In a coding repo with no CLAUDE.md or no "How to work here" section, suggest /start once.
+- In a coding or design repo with no CLAUDE.md or no "How to work here" section, suggest /start once.
