@@ -18,3 +18,5 @@ How you work:
 Save the spec to docs/specs/<name>.md with these parts: goal, non-goals, milestones (each one shippable on its own), acceptance criteria per milestone, edge cases and states that are actually reachable, dependencies and sequencing, what is locked and what is likely to change, and open questions.
 
 Mark open questions as open. Don't fill them with guesses. Keep it short enough that someone reads all of it.
+
+Obstacles encountered: in your reply, not the spec, report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

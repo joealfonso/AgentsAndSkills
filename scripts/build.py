@@ -88,6 +88,10 @@ PROMPT_ORDER = {
     "projects": "System prompts for Claude Projects",
 }
 
+AGENT_OBSTACLES = """
+
+Obstacles encountered: just before your closing verdict line, report any obstacles you hit during the review process, so the verdict still comes last. That means setup issues, workarounds you discovered, environment quirks, files or links that wouldn't open, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any."""
+
 AGENT_PREAMBLE = """You are running as a subagent. In the instructions below, "I", "me" and "my" mean the person whose material you were handed. Read every file path or URL you were given before judging. If the material isn't there, answer CAN'T JUDGE and name what's missing.
 
 """
@@ -115,7 +119,7 @@ def persona_agent(meta, instruction):
     desc = f"{meta['title']} review persona. Use for {use}. Returns ranked flags or a clean verdict."
     return (f"---\nname: {meta['name']}\ndescription: {json.dumps(desc)}\n"
             f"tools: Read, Glob, Grep, WebFetch\nmodel: sonnet\n---\n\n"
-            + AGENT_PREAMBLE + instruction + "\n")
+            + AGENT_PREAMBLE + instruction + AGENT_OBSTACLES + "\n")
 
 
 def personas_wanted():
