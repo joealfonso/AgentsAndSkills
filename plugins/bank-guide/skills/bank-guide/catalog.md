@@ -16,7 +16,7 @@ Agents is how many agent descriptions the kit puts in context for the whole sess
 | Game | `dev-team`, `review-personas`, `guardrails`, `writing`, `game-team` | 23 | Adds art-director, artist and playtester. Needs DESIGN.md at the repo root and docs/ASSETS.md. |
 | Web app or site | `dev-team`, `review-personas`, `guardrails`, `writing`, `web-team`, `design-review` | 22 | Adds a11y-auditor and tech-writer, plus the design review card before build. |
 | AI feature | `dev-team`, `review-personas`, `guardrails`, `writing`, `ai-team`, `design-review` | 21 | Adds eval-writer, plus the AI design rubric and AI readiness review. |
-| Design or research work | `design-guide`, `design-review`, `prompt-library`, `review-personas`, `writing` | 13 | No coding agents. Prompts, frameworks and personas picked by stage. |
+| Design or research work | `design-guide`, `design-review`, `prompt-library`, `review-personas`, `guardrails`, `writing` | 13 | No coding agents. Prompts, frameworks and personas picked by stage, with templates/design-CLAUDE.md for routing and research handling. |
 | Job search | `job-search`, `prompt-library`, `review-personas`, `writing` | 13 | Personal setup. Edit the Config section in each skill first. |
 | Daily routines | `daily-ops` | 0 | Personal setup. Morning briefing and knowledge base cleanup. |
 
@@ -79,9 +79,9 @@ Hooks that back three rules: never kill processes by pattern or in bulk (pkill, 
 
 ### bank-guide
 
-Install this one globally. Start a coding project or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo.
+Install this one globally. Start a coding or design project, or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo.
 
-- skill `bank-guide`: Use when Joseph starts a new coding or building project, says "set up this repo" or "/start", asks what agents, skills or plugins he has, asks which agent should do a job, or can't remember what the bank holds
+- skill `bank-guide`: Use when Joseph starts a new coding, building, design or research project, says "set up this repo" or "/start", asks what agents, skills or plugins he has, asks which agent should do a job, or can't remember what the bank holds
 - command `/start`: Set up this project from the bank: pick the plugin kit and enable it in .claude/settings.json
 
 ### dev-team
