@@ -2,17 +2,23 @@
 
 What to enable per project type, then everything each plugin holds. Enable plugins in a project's `.claude/settings.json` as `"<plugin>@joseph-alfonso": true`.
 
+## Install once at user level
+
+`bank-guide`, `design-guide`, `guardrails`, `writing`. Hooks installed here guard every repo, including ones never set up. This catalog finds plugins, agents and skills; `design-guide` finds every prompt, persona, template and rule. Kits below repeat `guardrails` and `writing` so a repo's committed settings carry them into cloud sessions and other machines.
+
 ## Kits by project type
 
-| Project type | Enable | What you get |
-|---|---|---|
-| Any coding project | `dev-team`, `review-personas`, `guardrails`, `writing` | Seven working agents, review personas on demand, hooks that block risky commands, and my writing voice. |
-| Game | `dev-team`, `review-personas`, `guardrails`, `writing`, `game-team` | Adds art-director, artist and playtester. Needs DESIGN.md at the repo root and docs/ASSETS.md. |
-| Web app or site | `dev-team`, `review-personas`, `guardrails`, `writing`, `web-team`, `design-review` | Adds a11y-auditor and tech-writer, plus the design review card before build. |
-| AI feature | `dev-team`, `review-personas`, `guardrails`, `writing`, `ai-team`, `design-review` | Adds eval-writer, plus the AI design rubric and AI readiness review. |
-| Design or research work | `design-guide`, `design-review`, `prompt-library`, `review-personas`, `writing` | No coding agents. Prompts, frameworks and personas picked by stage. |
-| Job search | `job-search`, `prompt-library`, `review-personas`, `writing` | Personal setup. Edit the Config section in each skill first. |
-| Daily routines | `daily-ops` | Personal setup. Morning briefing and knowledge base cleanup. |
+Agents is how many agent descriptions the kit puts in context for the whole session.
+
+| Project type | Enable | Agents | What you get |
+|---|---|---|---|
+| Any coding project | `dev-team`, `review-personas`, `guardrails`, `writing` | 20 | The dev-team agents, reviewer personas, hooks that block risky commands, and my writing voice. |
+| Game | `dev-team`, `review-personas`, `guardrails`, `writing`, `game-team` | 23 | Adds art-director, artist and playtester. Needs DESIGN.md at the repo root and docs/ASSETS.md. |
+| Web app or site | `dev-team`, `review-personas`, `guardrails`, `writing`, `web-team`, `design-review` | 22 | Adds a11y-auditor and tech-writer, plus the design review card before build. |
+| AI feature | `dev-team`, `review-personas`, `guardrails`, `writing`, `ai-team`, `design-review` | 21 | Adds eval-writer, plus the AI design rubric and AI readiness review. |
+| Design or research work | `design-guide`, `design-review`, `prompt-library`, `review-personas`, `guardrails`, `writing` | 13 | No coding agents. Prompts, frameworks and personas picked by stage, with templates/design-CLAUDE.md for routing and research handling. |
+| Job search | `job-search`, `prompt-library`, `review-personas`, `writing` | 13 | Personal setup. Edit the Config section in each skill first. |
+| Daily routines | `daily-ops` | 0 | Personal setup. Morning briefing and knowledge base cleanup. |
 
 ## Plugins
 
@@ -30,10 +36,10 @@ Write and edit in Joseph's voice: staged drafting, a banned-phrase list, and a l
 
 ### review-personas
 
-20 critique and rehearsal personas (design, stakeholder, interview, reality checks) as a review-as skill plus 12 reviewer subagents.
+21 critique and rehearsal personas (design, typography, stakeholder, interview, reality checks) as a review-as skill plus 13 reviewer subagents.
 
-- 12 reviewer subagents, one per review-mode persona. Run them through the `review-as` skill.
-- skill `review-as`: Review work or rehearse a conversation as one of Joseph's critique personas (strict senior designer, skeptical hiring manager, VP, eng lead, finance, recruiter, comp negotiator, burned-out engineer, user who hates this, and more)
+- 13 reviewer subagents, one per review-mode persona. Run them through the `review-as` skill.
+- skill `review-as`: Review work or rehearse a conversation as one of Joseph's critique personas (strict senior designer, skeptical hiring manager, VP, eng lead, finance, recruiter, comp negotiator, burned-out engineer, user who hates this, typographer, and more)
 - hooks: see the plugin README
 
 ### design-review
@@ -46,9 +52,9 @@ Design review frameworks: a fast Design Review Card, the AI Design Evaluation Ru
 
 ### prompt-library
 
-81 career prompts (job search, interviews, offers, portfolio, user research, design work, AI product design, leadership, mentoring, writing, career growth, building with AI) with a skill that fills them in and runs them.
+82 career prompts (job search, interviews, offers, portfolio, user research, design work, AI product design, leadership, mentoring, writing, career growth, building with AI, refining prompts) with a skill that fills them in and runs them.
 
-- skill `prompt-library`: Joseph's career prompt library, 81 prompts for job search, interviews, offers, portfolio and case studies, user research, design work, AI product design, stakeholders and leadership, mentoring, writing, career growth, and building with AI
+- skill `prompt-library`: Joseph's career prompt library, 82 prompts for job search, interviews, offers, portfolio and case studies, user research, design work, AI product design, stakeholders and leadership, mentoring, writing, career growth, building with AI, and refining other prompts
 
 ### job-search
 
@@ -74,9 +80,9 @@ Hooks that back three rules: never kill processes by pattern or in bulk (pkill, 
 
 ### bank-guide
 
-Install this one globally. Start a coding project or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo.
+Install this one globally. Start a coding or design project, or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo.
 
-- skill `bank-guide`: Use when Joseph starts a new coding or building project, says "set up this repo" or "/start", asks what agents, skills or plugins he has, asks which agent should do a job, or can't remember what the bank holds
+- skill `bank-guide`: Use when Joseph starts a new coding, building, design or research project, says "set up this repo" or "/start", asks what agents, skills or plugins he has, asks which agent should do a job, or can't remember what the bank holds
 - command `/start`: Set up this project from the bank: pick the plugin kit and enable it in .claude/settings.json
 
 ### dev-team

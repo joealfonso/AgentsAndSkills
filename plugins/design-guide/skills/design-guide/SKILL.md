@@ -1,6 +1,6 @@
 ---
 name: design-guide
-description: Front door to a bank of resources for designing with AI. Use whenever someone describes a design, research, AI product or design career need in their own words without naming a tool, for example "I need to...", "how do I...", "where do I start with...", "what should I use for...", "is this ready?", or "help me with my AI feature / spec / research / prototype / portfolio / interview". Works out where they are in the work and what's actually missing, tells them, then runs the right prompt, review framework, persona or template.
+description: Front door to a bank of resources for designing with AI. Use whenever someone describes a design, research, AI product or design career need in their own words without naming a tool, for example "I need to...", "how do I...", "where do I start with...", "what should I use for...", "is this ready?", or "help me with my AI feature / spec / research / prototype / portfolio / interview". Also use when someone half-remembers something in the bank: "there's a prompt somewhere for...", "what was that persona...", "is there a rule about...", "do I have a template for...", "I know it's in there somewhere". Works out where they are in the work and what's actually missing, tells them, then runs the right prompt, review framework, persona or template.
 ---
 
 # Design guide
@@ -14,6 +14,8 @@ Next to this file:
 - `frameworks/`: the three design-review skills (Design Review Card, AI Design Rubric, AI Readiness Review).
 
 If they name a resource ("run the edge case sweep", "review this as the eng lead"), skip the diagnosis and run it.
+
+If they half-remember one ("there's a prompt somewhere for asking for a referral", "the persona that's like a tired engineer"), search `catalog.md` for words from the description, not just the title. Answer with the best match: its name, one line on what it does, and its path in the repo. Name a second only if it's a close call. Then offer to run it. Questions about agents, plugins or which agent does a job belong to the `bank-guide` skill; hand those over.
 
 ## 1. Diagnose
 
@@ -63,7 +65,7 @@ If they only wanted to know what to use ("what should I use for...", "is there s
 ## 3. Run it
 
 - **Prompt** (`prompts/<category>/<name>.md`): read it, fill every `[BRACKET]` from the conversation, and ask once, in one message, for anything essential that's missing. Then follow it as written, including its output format and stop conditions. `prompts/about-me.md` is the repo author's background (Joseph Alfonso). Apply it only when the person you're helping is Joseph.
-- **Persona** (`personas/<set>/<name>.md`): follow its instruction block. Review personas do one pass and end with a verdict line: FLAGS, CLEAN FROM THIS SEAT or CAN'T JUDGE. Rehearsal personas stay in character until their own rules end the exercise.
+- **Persona** (`personas/<set>/<name>.md`): follow its instruction block exactly, including stop conditions and the verdict line. Review personas do one pass. Rehearsal personas stay in character until their own rules end the exercise.
 - **Framework** (`frameworks/<name>/SKILL.md`): follow that skill file. If they'd rather fill it in themselves, give the interactive version's link from `catalog.md`.
 - **Template** (`templates/...`): hand it back pre-filled with what's already known, with the gaps marked.
 - **Rule** (`rules/<name>.md`): give them the paste-ready block for their project's CLAUDE.md, and say the `guardrails` plugin enforces the archive, kill-by-PID and git rules as hooks.

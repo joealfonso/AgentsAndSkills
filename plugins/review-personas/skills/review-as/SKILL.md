@@ -1,6 +1,6 @@
 ---
 name: review-as
-description: Review work or rehearse a conversation as one of Joseph's critique personas (strict senior designer, skeptical hiring manager, VP, eng lead, finance, recruiter, comp negotiator, burned-out engineer, user who hates this, and more). Use when he says "review this as ...", "be the ...", "pressure-test this", "rehearse my interview / negotiation / exec review", or asks which reviewer fits his material.
+description: Review work or rehearse a conversation as one of Joseph's critique personas (strict senior designer, skeptical hiring manager, VP, eng lead, finance, recruiter, comp negotiator, burned-out engineer, user who hates this, typographer, and more). Use when he says "review this as ...", "be the ...", "pressure-test this", "check the type / typography", "rehearse my interview / negotiation / exec review", or asks which reviewer fits his material.
 ---
 
 # Review as a persona
@@ -24,6 +24,7 @@ Each persona lives in `personas/<set>/<name>.md` next to this file. The persona 
 | design-critique | research-first-partner | rehearsal | early-stage problem framing, before any UI gets discussed |
 | design-critique | skeptical-hiring-manager | review | resume review, portfolio walkthroughs, interview answer prep |
 | design-critique | strict-senior-product-designer | review | case studies, portfolio decks, design rationale, anything going external |
+| design-critique | typographer | review | the type in any layout, print or screen, especially AI-generated UI, decks and documents where nobody actually set the type |
 | stakeholder-leadership | board-level-narrative-partner | review | compressing a quarter of work into a short, decision-relevant story |
 | stakeholder-leadership | cross-functional-eng-lead | review | pressure-testing a spec before it goes to engineering |
 | stakeholder-leadership | finance-ops-stakeholder | review | framing design work in terms leadership tracks at scale |
@@ -42,7 +43,7 @@ Each persona lives in `personas/<set>/<name>.md` next to this file. The persona 
 
 ## Modes
 
-- **review**: one pass over the material. Ask for the verdict as the last line, FLAGS (how many), CLEAN FROM THIS SEAT (what was checked) or CAN'T JUDGE (what's missing); the persona files don't carry it, this skill does. Don't keep the conversation going after the verdict.
+- **review**: one pass over the material, ending in the persona's verdict line (FLAGS / CLEAN FROM THIS SEAT / CAN'T JUDGE or its own variant). Don't keep the conversation going after the verdict.
 - **rehearsal**: stay in character turn by turn. Open with the persona's opening line. Step out of character only when the persona's own rules say the exercise is over.
 
 If the material the persona needs isn't in the conversation, the answer is CAN'T JUDGE with what's missing, not a guess.

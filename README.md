@@ -4,7 +4,12 @@ My bank of AI skills, personas, agents and working rules. Everything here is pla
 
 ## Start here: just ask
 
-You don't need to browse this repo. Install the `design-guide` plugin, then describe what you need the way you'd ask a colleague:
+You don't need to browse this repo. There are two front doors, and you can install both:
+
+- **Design, research or career work:** `design-guide`. Describe what you need and it picks the resource.
+- **Setting up a repo, coding or design:** `bank-guide`, then `/start` in the repo. See [starting a project](#claude-code-starting-a-project).
+
+For design work, install `design-guide` and describe what you need the way you'd ask a colleague:
 
 ```
 /plugin marketplace add joealfonso/AgentsAndSkills
@@ -17,18 +22,18 @@ You don't need to browse this repo. Install the `design-guide` plugin, then desc
 >
 > "I have 12 interview transcripts and a readout on Friday."
 
-The guide works out where you are in the work, names the one thing that's missing, and runs the right prompt, review, persona or template from the bank. It often catches that the work is earlier than the ask, like a critique request that's really a framing problem. On claude.ai or Claude Desktop, upload `scripts/skills.sh zip design-guide` as a skill instead. Everything below is what it draws on.
+The guide works out where you are in the work, names the one thing that's missing, and runs the right prompt, review, persona or template from the bank. It often catches that the work is earlier than the ask, like a critique request that's really a framing problem. On claude.ai or Claude Desktop, clone this repo, run `scripts/skills.sh zip design-guide`, and upload the zip it puts in `dist/` as a skill. Everything below is what it draws on.
 
 ## What's in here
 
 | Folder | What it is | How to use it |
 |---|---|---|
 | [`plugins/`](plugins) | Skills and subagents, packaged as Claude Code plugins | Install a plugin, link a skill, or zip one for claude.ai |
-| [`personas/`](personas) | 20 critique and rehearsal personas, one file each | Paste one into any chat, or use the `review-as` skill |
+| [`personas/`](personas) | 21 critique and rehearsal personas, one file each | Paste one into any chat, or use the `review-as` skill |
 | [`rules/`](rules) | Reusable CLAUDE.md snippets learned the hard way | Copy the block into a project's CLAUDE.md |
-| [`claude-code/`](claude-code) | Notes and patterns for running Claude Code, and how my setup compares | Read before changing hooks, memory or workflow |
-| [`templates/`](templates) | CLAUDE.md starter, notes on writing specs, a service blueprint, and a rainbow spreadsheet for usability studies | Copy into a new project or doc |
-| [`prompts/`](prompts) | 81 career prompts across 13 areas, plus a context block about me | Fill in the brackets and paste, or use the `prompt-library` skill |
+| [`claude-code/`](claude-code) | Notes and patterns for running Claude Code, what keeps its prompt cache intact, and how my setup compares | Read before changing hooks, memory or workflow, or building an agent on the API |
+| [`templates/`](templates) | CLAUDE.md starters for coding and design repos, notes on writing specs, a service blueprint, and a rainbow spreadsheet for usability studies | Copy into a new project or doc |
+| [`prompts/`](prompts) | 82 career prompts across 14 areas, plus a context block about me | Fill in the brackets and paste, or use the `prompt-library` skill |
 | [`examples/`](examples) | Sample outputs from a review skill and a persona, on two made-up specs | See what you get before installing anything |
 | [`tools/`](tools) | Interactive HTML versions of the design review frameworks | Use them live at [josephalfonso.com/AgentsAndSkills/tools](https://josephalfonso.com/AgentsAndSkills/tools/), or browse the whole bank by stage: [STAGES.md](STAGES.md) |
 
@@ -59,7 +64,7 @@ The job-search and daily-ops skills are my personal setup, published as examples
 
 ### Personas
 
-Review personas are one role sentence each. Their stop conditions and output rules were deleted because nothing showed they helped; see [harness/](harness). **Review** personas do one pass and return a verdict. **Rehearsal** personas stay in character for a practice conversation. Review personas also ship as Claude Code subagents.
+Every persona has stop conditions (when to say nothing) and a fixed verdict line, so it reviews what's actually there instead of inventing problems. [examples/](examples) shows the same persona flagging an incomplete spec and passing a complete one. **Review** personas do one pass and return a verdict. **Rehearsal** personas stay in character for a practice conversation. Review personas also ship as Claude Code subagents.
 
 | Persona | Mode | Use for |
 |---|---|---|
@@ -70,6 +75,7 @@ Review personas are one role sentence each. Their stop conditions and output rul
 | [Enterprise Stakeholder (Non-Design)](personas/design-critique/enterprise-stakeholder-non-design.md) | review | Translating design decisions into business language |
 | [Research-First Partner](personas/design-critique/research-first-partner.md) | rehearsal | Problem framing before any UI |
 | [AI/ML Product Specialist](personas/design-critique/ai-ml-product-specialist.md) | review | AI features beyond the happy path |
+| [Typographer](personas/design-critique/typographer.md) | review | Type in print and on screen, held to WCAG, Bringhurst and platform guides |
 | **Stakeholder and leadership** | | |
 | [Skeptical VP / Exec Sponsor](personas/stakeholder-leadership/skeptical-vp-exec-sponsor.md) | rehearsal | Roadmap defense, exec decks |
 | [Cross-functional Eng Lead](personas/stakeholder-leadership/cross-functional-eng-lead.md) | review | Pressure-testing a spec before engineering |
@@ -90,7 +96,7 @@ Review personas are one role sentence each. Their stop conditions and output rul
 
 ### Prompt library
 
-81 paste-ready prompts for recurring career work, indexed in [prompts/README.md](prompts/README.md):
+82 paste-ready prompts for recurring career work, indexed in [prompts/README.md](prompts/README.md):
 
 | Area | Prompts | Examples |
 |---|---|---|
@@ -116,12 +122,14 @@ Paste [prompts/about-me.md](prompts/about-me.md) above any prompt so the assista
 |---|---|
 | [git-branch-workflow](rules/git-branch-workflow.md) | `main` deploys to production |
 | [responsive-overlap-check](rules/responsive-overlap-check.md) | Any front-end project |
+| [spacing-by-grouping](rules/spacing-by-grouping.md) | Any front-end project |
 | [model-by-task](rules/model-by-task.md) | Projects that use subagents |
 | [kill-by-pid](rules/kill-by-pid.md) | Projects with dev servers |
 | [remove-unreliable-features](rules/remove-unreliable-features.md) | Data-driven products |
 | [archive-dont-delete](rules/archive-dont-delete.md) | Losing a file would hurt |
+| [stable-prompt-prefix](rules/stable-prompt-prefix.md) | Projects that call the Claude API |
 
-Three of these are also backed by the `guardrails` plugin, since a rule in CLAUDE.md can be forgotten and a hook can't. It blocks pattern and bulk process kills (`pkill`, `killall`, `pgrep | kill`, `xargs kill`, `kill -1`), blocks deletes and replies with the `mv` into `_archive/` to run instead, blocks git commands that throw away uncommitted work (`git clean`, `reset --hard`, `checkout -- .`, `restore`, `stash drop`), and asks you to confirm any `git push` that would update `main` or `master` (including a bare `git push` while on `main`). It also checks inside `bash -c` and `eval`. It reads command text, so it catches mistakes, not a determined workaround; the [plugin README](plugins/guardrails/README.md#guardrails) lists what gets through.
+Three of these are enforced by the `guardrails` plugin instead, since a rule in CLAUDE.md can be forgotten and a hook can't. If guardrails is on, don't paste those three into CLAUDE.md. It blocks pattern and bulk process kills (`pkill`, `killall`, `pgrep | kill`, `xargs kill`, `kill -1`), blocks deletes and replies with the `mv` into `_archive/` to run instead, blocks git commands that throw away uncommitted work (`git clean`, `reset --hard`, `checkout -- .`, `restore`, `stash drop`), and asks you to confirm any `git push` that would update `main` or `master` (including a bare `git push` while on `main`). It also checks inside `bash -c` and `eval`. It reads command text, so it catches mistakes, not a determined workaround; the [plugin README](plugins/guardrails/README.md#guardrails) lists what gets through.
 
 ## Using it
 
@@ -132,17 +140,34 @@ Three of these are also backed by the `guardrails` plugin, since a rule in CLAUD
 /plugin install review-personas@joseph-alfonso
 ```
 
-Plugins: `design-guide` (start here for design work), `bank-guide` (start here for coding), `writing`, `review-personas`, `design-review`, `prompt-library`, `dev-team`, `game-team`, `web-team`, `ai-team`, `job-search`, `daily-ops`, `guardrails`. Install only what a machine needs. `/plugin marketplace update joseph-alfonso` pulls new changes. When you change a plugin, bump the `version` in its `plugin.json`, or machines that already installed it may keep the cached copy.
+Plugins: `design-guide` (start here for design work), `bank-guide` (start here to set up a repo), `writing`, `review-personas`, `design-review`, `prompt-library`, `dev-team`, `game-team`, `web-team`, `ai-team`, `job-search`, `daily-ops`, `guardrails`. Install only what a machine needs. `/plugin marketplace update joseph-alfonso` pulls new changes. When you change a plugin, bump the `version` in its `plugin.json`, or machines that already installed it may keep the cached copy.
 
-### Claude Code: starting a coding project
+### Claude Code: starting a project
 
-Install `bank-guide` once at user level, and `writing` if you want my voice everywhere. Everything else is enabled per project so each repo carries only the agents it needs.
+Each kind of rule lives where it can't be skipped:
+
+| Layer | Holds | Why there |
+|---|---|---|
+| Hooks (`guardrails`, user level) | Hard rules: kill by PID, archive instead of delete, confirm pushes to main | A hook runs every time, in every repo, set up or not |
+| `~/.claude/CLAUDE.md` ([template](templates/user-CLAUDE.md)) | Rules about me: voice, sourcing, no invented metrics | Loads in every session without being copied into each repo |
+| The repo's CLAUDE.md ([coding](templates/CLAUDE.md) or [design](templates/design-CLAUDE.md) template) | Routing (who makes the work, who reviews it) and project facts | Loads every session in that repo. Short, so it gets followed |
+| The repo's `.claude/settings.json` | The plugin kit | Committed, so cloud sessions get the same agents and hooks |
+
+Install these once per machine, at user level:
 
 ```
+/plugin marketplace add joealfonso/AgentsAndSkills
 /plugin install bank-guide@joseph-alfonso
+/plugin install design-guide@joseph-alfonso
+/plugin install guardrails@joseph-alfonso
+/plugin install writing@joseph-alfonso
 ```
 
-In a new repo, run `/start` or just say what you're building. It picks a kit from [the catalog](plugins/bank-guide/skills/bank-guide/catalog.md) and writes the `enabledPlugins` into that repo's `.claude/settings.json`. The [agent-bank](https://github.com/joealfonso/agent-bank) template repo comes with the base kit already enabled. To change what a kit contains, edit `PROJECT_KITS` in `scripts/build.py`.
+Then copy [templates/user-CLAUDE.md](templates/user-CLAUDE.md) to `~/.claude/CLAUDE.md`.
+
+With both guides at user level you never need to know where something lives. Ask in your own words, in any repo: "which agent checks accessibility?" goes to `bank-guide`, and "there's a prompt somewhere for asking for a referral" goes to `design-guide`.
+
+In a repo, run `/start` or just say what you're building. It picks a kit from [the catalog](plugins/bank-guide/skills/bank-guide/catalog.md), writes the `enabledPlugins` into that repo's `.claude/settings.json` (with `.env` files blocked from reads), adds the "How to work here" routing to CLAUDE.md (new or existing), fills in the `.gitignore` basics, and commits it all on a branch. A design or research repo gets the "Design or research work" kit and [templates/design-CLAUDE.md](templates/design-CLAUDE.md) instead: where the brief, research and decision log live, which review runs before handoff, and `research/raw/` kept out of git. It works the same on a brand-new repo and an old one, so there's no separate template repo to keep in sync. To change what a kit contains, edit `PROJECT_KITS` in `scripts/build.py`.
 
 ### Claude Code: link straight from this checkout
 

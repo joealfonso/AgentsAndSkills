@@ -11,6 +11,7 @@ From a fuzzy request to a shipped, defended decision.
 - [Problem Framing Brief](prompts/design-work/problem-framing-brief.md) · prompt · a new project lands, often as a solution request, and you need to frame the actual problem
 - [AI Pitch Reality Check](prompts/ai-product-design/ai-pitch-reality-check.md) · prompt · someone (or you) is proposing an AI feature and you want to test it before roadmap commitment
 - [Stakeholder Map](prompts/stakeholders-and-leadership/stakeholder-map.md) · prompt · starting a project with many people who can help or block it
+- [Design Project CLAUDE.md](templates/design-CLAUDE.md) · template · a design or research project needs agent instructions: where the brief, research and decisions live, and which review runs when
 - [Research-First Partner](personas/design-critique/research-first-partner.md) · rehearsal persona · early-stage problem framing, before any UI gets discussed
 
 ### 02 Research users
@@ -55,6 +56,7 @@ From a fuzzy request to a shipped, defended decision.
 - [Accessibility Review](prompts/design-work/accessibility-review.md) · prompt · before handoff or as a QA pass on a built screen
 - [UX Copy Pass](prompts/design-work/ux-copy-pass.md) · prompt · screens are designed but the words are placeholder, internal or vague
 - [Critique Prep](prompts/design-work/critique-prep.md) · prompt · before you bring work to crit, so you get useful feedback instead of opinions
+- [Typographer](personas/design-critique/typographer.md) · review persona · the type in any layout, print or screen, especially AI-generated UI, decks and documents where nobody actually set the type
 - [The User Who Hates This](personas/reality-checks/the-user-who-hates-this.md) · review persona · catching the emotional read a usability heuristic would miss
 
 ### 07 Test with real users
@@ -158,6 +160,7 @@ Check your own work before someone else does. Every persona stops when the work 
 - [AI Design Rubric](frameworks/ai-design-rubric/SKILL.md) · review framework · Score AI-generated or AI-assisted design output before it ships with Joseph's AI Design Evaluation Rubric. Interactive version: https://josephalfonso.com/AgentsAndSkills/tools/ai-design-evaluation-rubric.html
 - [Strict Senior Product Designer](personas/design-critique/strict-senior-product-designer.md) · review persona · case studies, portfolio decks, design rationale, anything going external
 - [AI/ML Product Specialist](personas/design-critique/ai-ml-product-specialist.md) · review persona · pressure-testing AI feature design beyond the happy path
+- [Typographer](personas/design-critique/typographer.md) · review persona · the type in any layout, print or screen, especially AI-generated UI, decks and documents where nobody actually set the type
 - [The User Who Hates This](personas/reality-checks/the-user-who-hates-this.md) · review persona · catching the emotional read a usability heuristic would miss
 
 ### 02 Check it can be built
@@ -214,6 +217,7 @@ Not placed in a stage, still worth matching.
 - [Replying to a rejection](prompts/job-search/rejection-reply.md) · prompt · you got a no and want to keep the door open or learn something
 - [Career conversation with a mentee](prompts/mentoring-and-teaching/career-conversation.md) · prompt · a mentee or report wants to talk about where they're headed
 - [Visual inspiration assistant](prompts/projects/visual-inspiration-assistant.md) · prompt · setting up a Claude Project that captures, tags and searches design inspiration
+- [Deepen a prompt, don't enlarge it](prompts/refining-prompts/deepen-not-bigger.md) · prompt · a prompt or task would get you a competent but shallow answer, and you want what a top professional in the field would do instead
 - [Difficult conversation prep](prompts/stakeholders-and-leadership/difficult-conversation.md) · prompt · conflict, delivering hard feedback, or a conversation you've been avoiding
 - [Disagreeing with a stakeholder productively](prompts/stakeholders-and-leadership/disagree-and-redirect.md) · prompt · a stakeholder wants something you think is wrong, and you need to say so without losing them
 - [Meeting prep](prompts/stakeholders-and-leadership/meeting-prep.md) · prompt · an important meeting where you need an outcome, not just attendance
@@ -228,5 +232,7 @@ Not placed in a stage, still worth matching.
 - [Agents: pick the model by the job](rules/model-by-task.md) · CLAUDE.md rule · Paste into CLAUDE.md for any project that uses subagents or background sessions
 - [Data: remove features you can't make reliable](rules/remove-unreliable-features.md) · CLAUDE.md rule · Paste into CLAUDE.md for data-driven products
 - [UI: check layouts at every width before calling it done](rules/responsive-overlap-check.md) · CLAUDE.md rule · Paste into a front-end project's CLAUDE.md
+- [UI: space by grouping, never evenly](rules/spacing-by-grouping.md) · CLAUDE.md rule · Paste into a front-end project's CLAUDE.md
+- [Claude API: keep the prompt prefix stable](rules/stable-prompt-prefix.md) · CLAUDE.md rule · Paste into CLAUDE.md for any project that builds requests to the Claude API: an agent, a chat feature, a long-running loop
 
 *This file is generated by `scripts/build.py`. Edit the sources, not this file.*

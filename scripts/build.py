@@ -39,7 +39,7 @@ AGENTS_DIR = PERSONA_PLUGIN / "agents"
 PERSONA_ORDER = ["design-critique", "stakeholder-leadership", "interviewing", "reality-checks"]
 PERSONA_SETS = {
     "design-critique": ("Design critique personas",
-                        "Reviewers for design and portfolio work: the senior designer, hiring manager, junior mentee, business stakeholder, research partner and AI specialist who find gaps before someone else does."),
+                        "Reviewers for design and portfolio work: the senior designer, hiring manager, junior mentee, business stakeholder, research partner, AI specialist and typographer who find gaps before someone else does."),
     "stakeholder-leadership": ("Stakeholder and leadership personas",
                                "Practice and review for upward and cross-functional communication: execs, engineering leads, finance, skip-levels, a new manager you're coaching, and a board-level narrative editor."),
     "interviewing": ("Interviewing personas",
@@ -63,6 +63,7 @@ PROMPT_ABOUT = {
     "writing-and-visibility": "Being known for your thinking: LinkedIn posts, talk proposals, article outlines, fact-checking, bios and newsletters.",
     "career-growth": "Steering your own career: weekly brag docs, self-reviews, promotion cases, the first 90 days, quarterly check-ins and skill gap audits.",
     "building-with-ai": "Getting good work out of coding agents: specs, CLAUDE.md files, delegation briefs, bug reports and critiquing what they build.",
+    "refining-prompts": "Prompts you run on another prompt before using it: deepening the ask toward what an expert would actually do, instead of making it bigger.",
     "projects": "Longer system prompts that set up a Claude Project or a custom assistant for an ongoing job.",
 }
 
@@ -83,10 +84,15 @@ PROMPT_ORDER = {
     "writing-and-visibility": "Writing and visibility",
     "career-growth": "Career growth",
     "building-with-ai": "Building with AI",
+    "refining-prompts": "Refining prompts",
     "projects": "System prompts for Claude Projects",
 }
 
-AGENT_PREAMBLE = """You are running as a subagent. In the instructions below, "I", "me" and "my" mean the person whose material you were handed.
+AGENT_OBSTACLES = """
+
+Obstacles encountered: just before your closing verdict line, report any obstacles you hit during the review process, so the verdict still comes last. That means setup issues, workarounds you discovered, environment quirks, files or links that wouldn't open, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any."""
+
+AGENT_PREAMBLE = """You are running as a subagent. In the instructions below, "I", "me" and "my" mean the person whose material you were handed. Read every file path or URL you were given before judging. If the material isn't there, answer CAN'T JUDGE and name what's missing.
 
 """
 
@@ -120,10 +126,10 @@ def replace_index(text, table):
 
 def persona_agent(meta, instruction):
     use = meta["use_for"].rstrip(".")
-    desc = f"{meta['title']} review persona. Use for {use}."
+    desc = f"{meta['title']} review persona. Use for {use}. Returns ranked flags or a clean verdict."
     return (f"---\nname: {meta['name']}\ndescription: {json.dumps(desc)}\n"
             f"tools: Read, Glob, Grep, WebFetch\nmodel: sonnet\n{AGENT_HOOK}---\n\n"
-            + AGENT_PREAMBLE + instruction + "\n")
+            + AGENT_PREAMBLE + instruction + AGENT_OBSTACLES + "\n")
 
 
 def personas_wanted():
@@ -259,6 +265,7 @@ TOOL_FRAMEWORK = {
 TEMPLATE_USE = {
     "service-blueprint.md": "you're mapping a service by hand and want the blank structure the blueprint prompts use",
     "CLAUDE.md": "a new project needs agent instructions and you want a short starting point",
+    "design-CLAUDE.md": "a design or research project needs agent instructions: where the brief, research and decisions live, and which review runs when",
     "rainbow-spreadsheet/": "you're running a usability study and want one sheet for goals, participants, tasks and observations",
     "self-evaluation-log.md": "you review your own work with personas and want a record of which flags keep coming back",
 }
@@ -342,14 +349,17 @@ def catalog_wanted():
 # ---- coding bank catalog ----
 
 BANK_SKILL = ROOT / "plugins" / "bank-guide" / "skills" / "bank-guide"
+# Installed once per machine. Hooks here guard every repo, set up or not, and the two guides can find anything from any repo.
+USER_LEVEL = ["bank-guide", "design-guide", "guardrails", "writing"]
 # Project type -> plugins to enable in that project's .claude/settings.json. Edit here, then run build.py.
+# Kits repeat guardrails and writing so the committed settings carry them into cloud sessions.
 BASE_KIT = ["dev-team", "review-personas", "guardrails", "writing"]
 PROJECT_KITS = [
-    ("Any coding project", BASE_KIT, "Seven working agents, review personas on demand, hooks that block risky commands, and my writing voice."),
+    ("Any coding project", BASE_KIT, "The dev-team agents, reviewer personas, hooks that block risky commands, and my writing voice."),
     ("Game", BASE_KIT + ["game-team"], "Adds art-director, artist and playtester. Needs DESIGN.md at the repo root and docs/ASSETS.md."),
     ("Web app or site", BASE_KIT + ["web-team", "design-review"], "Adds a11y-auditor and tech-writer, plus the design review card before build."),
     ("AI feature", BASE_KIT + ["ai-team", "design-review"], "Adds eval-writer, plus the AI design rubric and AI readiness review."),
-    ("Design or research work", ["design-guide", "design-review", "prompt-library", "review-personas", "writing"], "No coding agents. Prompts, frameworks and personas picked by stage."),
+    ("Design or research work", ["design-guide", "design-review", "prompt-library", "review-personas", "guardrails", "writing"], "No coding agents. Prompts, frameworks and personas picked by stage, with templates/design-CLAUDE.md for routing and research handling."),
     ("Job search", ["job-search", "prompt-library", "review-personas", "writing"], "Personal setup. Edit the Config section in each skill first."),
     ("Daily routines", ["daily-ops"], "Personal setup. Morning briefing and knowledge base cleanup."),
 ]
@@ -374,16 +384,26 @@ def bank_catalog_wanted():
     on_disk = {d.name for d in (ROOT / "plugins").iterdir() if d.joinpath(".claude-plugin", "plugin.json").exists()}
     if listed != on_disk:
         sys.exit(f"marketplace.json and plugins/ disagree: {sorted(listed ^ on_disk)}")
-    for ptype, kit, _ in PROJECT_KITS:
+    for ptype, kit, _ in PROJECT_KITS + [("user level", USER_LEVEL, "")]:
         missing = [k for k in kit if k not in listed]
         if missing:
             sys.exit(f"kit '{ptype}' names plugins that don't exist: {missing}")
 
+    def agent_count(plugins):
+        return sum(len(list((ROOT / "plugins" / k / "agents").glob("*.md"))) for k in plugins)
+
     out = ["# Bank catalog", "",
            "What to enable per project type, then everything each plugin holds. "
            "Enable plugins in a project's `.claude/settings.json` as `\"<plugin>@joseph-alfonso\": true`.", "",
-           "## Kits by project type", "", "| Project type | Enable | What you get |", "|---|---|---|"]
-    out += [f"| {t} | {', '.join(f'`{k}`' for k in kit)} | {why} |" for t, kit, why in PROJECT_KITS]
+           "## Install once at user level", "",
+           ", ".join(f"`{k}`" for k in USER_LEVEL) + ". Hooks installed here guard every repo, including ones never set up. "
+           "This catalog finds plugins, agents and skills; `design-guide` finds every prompt, persona, template and rule. "
+           "Kits below repeat `guardrails` and `writing` so a repo's committed settings carry them into cloud sessions "
+           "and other machines.", "",
+           "## Kits by project type", "",
+           "Agents is how many agent descriptions the kit puts in context for the whole session.", "",
+           "| Project type | Enable | Agents | What you get |", "|---|---|---|---|"]
+    out += [f"| {t} | {', '.join(f'`{k}`' for k in kit)} | {agent_count(kit)} | {why} |" for t, kit, why in PROJECT_KITS]
     out += ["", "## Plugins", ""]
     for plugin in market["plugins"]:
         d = ROOT / "plugins" / plugin["name"]
@@ -435,9 +455,38 @@ def check_links():
     return problems
 
 
+def count_problems():
+    """Counts written by hand in the docs that no longer match what's on disk."""
+    persona_files = [p for p in PERSONAS.rglob("*.md") if p.name != "README.md"]
+    reviewers = len(list(AGENTS_DIR.glob("*.md")))
+    prompts = len([p for p in PROMPTS.rglob("*.md") if p.name != "README.md" and p.parent != PROMPTS])
+    checks = [
+        (r"(\d+) critique and rehearsal personas", len(persona_files), "personas"),
+        (r"(\d+) reviewer subagents", reviewers, "reviewer subagents"),
+        (r"(\d+) \[?(?:career |paste-ready )?prompts\b", prompts, "prompts"),
+        (r"all (\d+) \[prompts\]", prompts, "prompts"),
+    ]
+    files = [ROOT / "README.md", PERSONAS / "README.md", ROOT / "plugins" / "README.md",
+             ROOT / ".claude-plugin" / "marketplace.json", *sorted((ROOT / "plugins").glob("*/README.md")),
+             *sorted((ROOT / "plugins").glob("*/.claude-plugin/plugin.json"))]
+    problems = []
+    for f in files:
+        text = f.read_text()
+        for pattern, actual, what in checks:
+            for m in re.finditer(pattern, text):
+                if int(m.group(1)) != actual:
+                    problems.append(f"{f.relative_to(ROOT)}: says {m.group(1)} {what}, there are {actual}")
+    for s in PERSONA_ORDER:
+        m = re.search(rf"\| \[{s}\]\({s}/\) \| (\d+) \|", (PERSONAS / "README.md").read_text())
+        actual = len(list((PERSONAS / s).glob("*.md"))) - 1
+        if m and int(m.group(1)) != actual:
+            problems.append(f"personas/README.md: says {m.group(1)} {s} personas, there are {actual}")
+    return problems
+
+
 def main():
     check = "--check" in sys.argv
-    problems = check_links()
+    problems = check_links() + count_problems()
     if problems:
         print("\n".join(problems))
         sys.exit(1)

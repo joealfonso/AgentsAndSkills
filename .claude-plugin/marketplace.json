@@ -22,7 +22,7 @@
     {
       "name": "review-personas",
       "source": "./plugins/review-personas",
-      "description": "20 critique and rehearsal personas (design, stakeholder, interview, reality checks) as a review-as skill plus 12 reviewer subagents."
+      "description": "21 critique and rehearsal personas (design, typography, stakeholder, interview, reality checks) as a review-as skill plus 13 reviewer subagents."
     },
     {
       "name": "design-review",
@@ -32,7 +32,7 @@
     {
       "name": "prompt-library",
       "source": "./plugins/prompt-library",
-      "description": "81 career prompts (job search, interviews, offers, portfolio, user research, design work, AI product design, leadership, mentoring, writing, career growth, building with AI) with a skill that fills them in and runs them."
+      "description": "82 career prompts (job search, interviews, offers, portfolio, user research, design work, AI product design, leadership, mentoring, writing, career growth, building with AI, refining prompts) with a skill that fills them in and runs them."
     },
     {
       "name": "job-search",
@@ -52,7 +52,7 @@
     {
       "name": "bank-guide",
       "source": "./plugins/bank-guide",
-      "description": "Install this one globally. Start a coding project or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo."
+      "description": "Install this one globally. Start a coding or design project, or ask which agent fits a job, and it picks the right plugin kit from the bank and enables it in the repo."
     },
     {
       "name": "dev-team",

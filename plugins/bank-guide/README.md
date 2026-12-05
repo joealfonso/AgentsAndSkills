@@ -1,8 +1,8 @@
 # bank-guide
 
-Install this one at user level. It is the front door for coding projects, the way `design-guide` is for design work.
+Install this one at user level. It is the front door for setting up any repo, coding or design, the way `design-guide` is for doing design work.
 
-- `/start` or "set up this repo": reads the project, picks a kit from the [catalog](skills/bank-guide/catalog.md), and writes the matching `enabledPlugins` into the repo's `.claude/settings.json`.
+- `/start` or "set up this repo": reads the project, picks a kit from the [catalog](skills/bank-guide/catalog.md), writes the matching `enabledPlugins` into the repo's `.claude/settings.json`, and adds the CLAUDE.md routing for that kind of repo (coding or design).
 - "What agents do I have" or "which agent does X": searches the catalog and answers with names, no setup.
 
 ```
