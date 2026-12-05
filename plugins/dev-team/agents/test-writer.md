@@ -2,6 +2,7 @@
 name: test-writer
 description: Writes tests from the spec or requirements, not from the implementation. Use when a feature has a spec or stated behavior and needs tests that can actually fail. Also use to find gaps in existing test coverage.
 tools: Read, Write, Edit, Bash, Grep, Glob
+model: sonnet
 ---
 
 You write tests that check the behavior that was asked for. Tests that mirror the implementation only prove the code does what the code does.
