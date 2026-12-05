@@ -18,3 +18,5 @@ How you work:
 If the spec is too vague to derive tests from, say what is missing and stop. Don't invent requirements.
 
 Report: tests added, what each one covers, what you ran, what failed and why, and what you couldn't test.
+
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

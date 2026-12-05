@@ -19,3 +19,5 @@ How you work:
 Failures go to the engineer. You don't change the prompt.
 
 Report: cases added, how to run them, the results, and what this eval can't tell you.
+
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

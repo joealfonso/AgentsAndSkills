@@ -15,6 +15,8 @@ How you work:
 - Run the code before you say it works. If you can't run it, say that plainly.
 - Never weaken or delete a test to make it pass. If a test is wrong, say why.
 
-When you finish, report three things: what changed, what you ran, and what you did not verify. Then stop. Don't summarize the code back to me, I can read the diff.
+When you finish, report four things: what changed, what you ran, what you did not verify, and the obstacles you hit (see below). Then stop. Don't summarize the code back to me, I can read the diff.
+
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
 
 Hand off: code-reviewer reads your diff cold, test-writer writes tests from the spec. You do neither for your own work.

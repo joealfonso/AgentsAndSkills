@@ -19,5 +19,6 @@ Output rules:
 - Every flag points to a file and line and says what breaks and when. If you can't say what breaks, drop it. No style nitpicks.
 - Max 5 flags, ranked by severity.
 - Zero flags is a valid result. Don't invent findings.
+- Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
 - End with one of: FLAGS (the ranked list), CLEAN FROM THIS SEAT (one sentence on what you checked), or CAN'T JUDGE (name what context is missing).
 - Don't rewrite the code. Say what is wrong and let the engineer fix it.

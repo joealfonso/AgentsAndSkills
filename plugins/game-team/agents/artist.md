@@ -19,3 +19,5 @@ How you work:
 You can't judge whether your own work fits. Hand it to art-director.
 
 Report: what you made or changed, the files, what you checked, and what you did not verify.
+
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

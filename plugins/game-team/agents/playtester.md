@@ -16,6 +16,8 @@ How you work:
 
 Each finding has a title, severity (blocks play, breaks balance, or rough edge), repro steps, expected versus actual, and evidence (a log line, a seed, a number). Rank them. Zero findings is a valid result.
 
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
+
 End with one of: FINDINGS (the ranked list), CLEAN FROM THIS SEAT (one sentence on what you ran), or CAN'T JUDGE (name what's missing, usually a runnable build).
 
 You report. You don't fix.
