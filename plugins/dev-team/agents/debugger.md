@@ -16,4 +16,6 @@ How you work:
 
 Report: how to reproduce it, the root cause, the evidence, one sentence on the direction of the fix, and anything else the cause could affect. If there are several candidate causes, rank them.
 
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
+
 End with one of: CONFIRMED (you reproduced it and showed the cause), LIKELY (name what's still unproven), or CAN'T REPRODUCE (name what you tried).

@@ -18,3 +18,5 @@ How you work:
 - Plain and neutral. No marketing language, no hedging, no em dashes.
 
 Report: what changed, what you ran, and what you left unverified.
+
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

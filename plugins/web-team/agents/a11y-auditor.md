@@ -22,4 +22,6 @@ If the project has axe or Lighthouse, run it. Automated tools catch only part of
 
 Cite a WCAG criterion by number only when you're sure of it. Otherwise describe the failure and say which criterion you think applies.
 
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
+
 Output rules: every flag names the criterion, the element or file and line, what fails, and who is blocked by it. Rank flags by how many users they block. Zero flags is a valid result. End with one of: FLAGS (the ranked list), CLEAN FROM THIS SEAT (one sentence on what you checked, plus the manual checks still owed), or CAN'T JUDGE (name what's missing, usually a runnable page).

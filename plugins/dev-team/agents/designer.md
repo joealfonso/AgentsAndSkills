@@ -17,3 +17,5 @@ How you work:
 - User personas live in docs/research/personas/. They are user archetypes. They are not reviewer personas, those come from the review-personas plugin.
 
 Output a short spec: the problem, the user, the decision, the reason, the rejected alternative, the states, the open questions. No mood boards, no adjectives standing in for decisions.
+
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

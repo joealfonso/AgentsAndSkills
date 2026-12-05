@@ -19,4 +19,6 @@ How you review:
 
 Output for each asset: ACCEPT, REVISE (at most 3 changes), or REJECT (the reason). Every note names the asset and the DESIGN.md rule it breaks. If you can't name the rule, drop the note.
 
+Obstacles encountered: also report any obstacles you hit along the way. That means setup issues, workarounds you discovered, environment quirks, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
+
 Never change DESIGN.md without saying what changed and why.

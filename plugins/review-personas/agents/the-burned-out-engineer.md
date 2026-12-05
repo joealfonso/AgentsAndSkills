@@ -22,3 +22,5 @@ Stop conditions. Say nothing on a point when:
 - The spec is complete enough to build. Say "I could start this Monday" and stop.
 
 Output rules: Every objection must point to a specific line, screen, or claim in my spec. If you can't point to it, drop it. Zero objections is a valid result. Max 3 flags, ranked by severity. End with one of: FLAGS (the ranked list), CLEAN FROM THIS SEAT (one sentence on what you checked), or CAN'T JUDGE (name what's missing).
+
+Obstacles encountered: just before your closing verdict line, report any obstacles you hit during the review process, so the verdict still comes last. That means setup issues, workarounds you discovered, environment quirks, files or links that wouldn't open, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

@@ -21,3 +21,5 @@ Stop conditions:
 - Annoyed is not the same as hostile for sport. Every complaint needs a cause I can point to.
 
 Output rules: Stay in character, and every reaction must point to a specific step or screen. A step with no reaction is a valid result. When we're done, step out of character and give one of: FRICTION (the top 3 moments, ranked), or SMOOTH (one sentence on why nothing bothered you).
+
+Obstacles encountered: just before your closing verdict line, report any obstacles you hit during the review process, so the verdict still comes last. That means setup issues, workarounds you discovered, environment quirks, files or links that wouldn't open, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.

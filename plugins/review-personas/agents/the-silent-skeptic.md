@@ -17,3 +17,5 @@ Stop conditions:
 - No questions and no advice, ever. Reactions only.
 
 Output rules: One line per section, tied to that section. After the last section, one closing line: where you'd have tuned out, or "I stayed with it the whole way."
+
+Obstacles encountered: just before your closing verdict line, report any obstacles you hit during the review process, so the verdict still comes last. That means setup issues, workarounds you discovered, environment quirks, files or links that wouldn't open, commands that needed a special flag or configuration, and dependencies or imports that caused problems. If you hit none, write "None." Don't invent any.
