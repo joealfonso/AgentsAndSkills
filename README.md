@@ -51,6 +51,7 @@ To find things by where you are in the work instead of by file type, see [STAGES
 | [design-review-card](plugins/design-review/skills/design-review-card/SKILL.md) | design-review | 10-15 minute pre-build pass, 26 checks plus an optional AI check, outputs a follow-up list |
 | [ai-design-rubric](plugins/design-review/skills/ai-design-rubric/SKILL.md) | design-review | Gut-check plus 18 scored criteria across six pillars, with gates and a ship verdict |
 | [ai-readiness-review](plugins/design-review/skills/ai-readiness-review/SKILL.md) | design-review | AIRR-1.0: risk tiers, 27 evidence-backed criteria mapped to NIST, EU AI Act, HAX, PAIR, ISO 42001, WCAG |
+| [agentic-ux-review](plugins/design-review/skills/agentic-ux-review/SKILL.md) | design-review | For AI agents that act on their own: autonomy level per task, which pattern each decision needs, status copy, recovery. Includes a [one-read summary](plugins/design-review/skills/agentic-ux-review/references/agentic-ux-patterns.md) of four Smashing Magazine articles and where they're weak |
 | [job-listing-digest](plugins/job-search/skills/job-listing-digest/SKILL.md) | job-search | Daily list of new, verified-open design jobs from LinkedIn (Seattle + remote) |
 | [application-tracker-update](plugins/job-search/skills/application-tracker-update/SKILL.md) | job-search | Reads Gmail for application activity and updates the tracker spreadsheet |
 | [interview-prep](plugins/job-search/skills/interview-prep/SKILL.md) | job-search | Finds interviews in the next 48 hours and writes a brief for each |
@@ -58,7 +59,7 @@ To find things by where you are in the work instead of by file type, see [STAGES
 | [morning-briefing](plugins/daily-ops/skills/morning-briefing/SKILL.md) | daily-ops | Today's calendar plus the unread email that needs attention |
 | [kb-curator](plugins/daily-ops/skills/kb-curator/SKILL.md) | daily-ops | Weekly cleanup of the personal knowledge base: duplicates, tags, stale items |
 
-The three design-review skills go from light to heavy: the card for any design, the rubric for AI features, AIRR for high-consequence AI features or a launch gate. The card points to AIRR when 3 or more of its AI questions come back open. Interactive versions of all three are live at [josephalfonso.com/AgentsAndSkills/tools](https://josephalfonso.com/AgentsAndSkills/tools/).
+The three design-review skills go from light to heavy: the card for any design, the rubric for AI features, AIRR for high-consequence AI features or a launch gate. The card points to AIRR when 3 or more of its AI questions come back open. The agentic review sits beside them for agents that plan and act across steps, and has no browser version yet. Interactive versions of the other three are live at [josephalfonso.com/AgentsAndSkills/tools](https://josephalfonso.com/AgentsAndSkills/tools/).
 
 The job-search and daily-ops skills are my personal setup, published as examples to adapt. They expect Gmail, Google Calendar, Chrome or my knowledge base MCP (not in this repo) to be connected, and they're written for my search (Seattle and remote design roles, my file paths). Each has a **Config** section at the top with the values to change.
 

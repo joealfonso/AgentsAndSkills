@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Joseph Alfonso's bank of AI skills, personas and agents.",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "plugins": [
     {
@@ -27,7 +27,7 @@
     {
       "name": "design-review",
       "source": "./plugins/design-review",
-      "description": "Design review frameworks: a fast Design Review Card, the AI Design Evaluation Rubric, and the evidence-based AI Readiness Review (AIRR-1.0)."
+      "description": "Design review frameworks: a fast Design Review Card, the AI Design Evaluation Rubric, the evidence-based AI Readiness Review (AIRR-1.0), and an Agentic UX Review for AI that acts on its own."
     },
     {
       "name": "prompt-library",
