@@ -298,6 +298,8 @@ def catalog_wanted():
             return f"[{name}](templates/{path}) · template · {TEMPLATE_USE[path]}"
         skill = path.rsplit("/", 1)[1]
         plugin, meta = plugin_skills[skill]
+        if plugin == "design-review":
+            return f"[{name}](frameworks/{skill}/SKILL.md) · review framework · {first_sentence(meta['description'])}"
         return (f"{name} · installed skill `{skill}` from the `{plugin}` plugin, personal setup · "
                 f"{first_sentence(meta['description'])}")
 

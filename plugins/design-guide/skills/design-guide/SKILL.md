@@ -11,7 +11,7 @@ Next to this file:
 
 - `catalog.md`: every resource, by stage, with when to use it. Search it for words from the request.
 - `prompts/`, `personas/`, `templates/`, `rules/`: the resources themselves.
-- `frameworks/`: the three design-review skills (Design Review Card, AI Design Rubric, AI Readiness Review).
+- `frameworks/`: the design-review skills (Design Review Card, AI Design Rubric, AI Readiness Review, Agentic UX Review).
 
 If they name a resource ("run the edge case sweep", "review this as the eng lead"), skip the diagnosis and run it.
 
@@ -37,6 +37,7 @@ Ask one question only when two stages fit and would lead to different work. Othe
 | Each screen works, but handoffs between people or teams break | Map the service | Service Blueprint |
 | An AI feature: "what if it's wrong", trust, confidence, people over-relying on it | Design the AI behavior | AI Failure Modes, then Uncertainty and Trust |
 | AI that takes or recommends actions with real consequences | Design the AI behavior | Human-in-the-Loop Design |
+| An agent that plans and acts across steps: autonomy levels, what it shows while it works, undo, recovery | Design the AI behavior | Agentic UX Review (`frameworks/agentic-ux-review`), with Human-in-the-Loop Design for review volume |
 | Building a prototype with a coding agent | Build with agents | Project Brief to SPEC.md, then Prototype Critique once something exists |
 | "Is this ready?", "review my design", screens or a spec before build | Critique and quality | Design Review Card |
 | The same, for a feature that uses AI | Critique and quality | AI Design Rubric (the card first if the basics aren't covered) |

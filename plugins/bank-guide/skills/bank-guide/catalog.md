@@ -44,8 +44,9 @@ Write and edit in Joseph's voice: staged drafting, a banned-phrase list, and a l
 
 ### design-review
 
-Design review frameworks: a fast Design Review Card, the AI Design Evaluation Rubric, and the evidence-based AI Readiness Review (AIRR-1.0).
+Design review frameworks: a fast Design Review Card, the AI Design Evaluation Rubric, the evidence-based AI Readiness Review (AIRR-1.0), and an Agentic UX Review for AI that acts on its own.
 
+- skill `agentic-ux-review`: Review an agentic AI feature (one that plans and takes multi-step actions, not just generates text) for control, consent, transparency and recovery
 - skill `ai-design-rubric`: Score AI-generated or AI-assisted design output before it ships with Joseph's AI Design Evaluation Rubric
 - skill `ai-readiness-review`: Formal, evidence-based assessment of whether an AI-assisted product experience is fit to ship, using Joseph's AI Readiness Review (AIRR-1.0)
 - skill `design-review-card`: Fast, repeatable pre-build review of any design (screens, flows, specs, prototypes) using Joseph's Design Review Card

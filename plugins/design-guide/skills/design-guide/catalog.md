@@ -36,6 +36,7 @@ From a fuzzy request to a shipped, defended decision.
 - [AI Failure Modes](prompts/ai-product-design/ai-failure-modes.md) · prompt · early in designing any AI feature, before the happy path hardens
 - [AI Behavior Spec](prompts/ai-product-design/ai-behavior-spec.md) · prompt · you need to tell engineering and the model exactly how an AI feature should behave
 - [Human-in-the-Loop Design](prompts/ai-product-design/human-in-the-loop-design.md) · prompt · an AI feature takes or recommends actions with real consequences
+- [Agentic UX Review](frameworks/agentic-ux-review/SKILL.md) · review framework · Review an agentic AI feature (one that plans and takes multi-step actions, not just generates text) for control, consent, transparency and recovery
 - [Uncertainty and Trust](prompts/ai-product-design/uncertainty-and-trust-patterns.md) · prompt · you need to decide how the UI shows confidence, sources and reasoning
 - [AI/ML Product Specialist](personas/design-critique/ai-ml-product-specialist.md) · review persona · pressure-testing AI feature design beyond the happy path
 
@@ -158,6 +159,7 @@ Check your own work before someone else does. Every persona stops when the work 
 
 - [Design Review Card](frameworks/design-review-card/SKILL.md) · review framework · Fast, repeatable pre-build review of any design (screens, flows, specs, prototypes) using Joseph's Design Review Card. Interactive version: https://josephalfonso.com/AgentsAndSkills/tools/design-review-card.html
 - [AI Design Rubric](frameworks/ai-design-rubric/SKILL.md) · review framework · Score AI-generated or AI-assisted design output before it ships with Joseph's AI Design Evaluation Rubric. Interactive version: https://josephalfonso.com/AgentsAndSkills/tools/ai-design-evaluation-rubric.html
+- [Agentic UX Review](frameworks/agentic-ux-review/SKILL.md) · review framework · Review an agentic AI feature (one that plans and takes multi-step actions, not just generates text) for control, consent, transparency and recovery
 - [Strict Senior Product Designer](personas/design-critique/strict-senior-product-designer.md) · review persona · case studies, portfolio decks, design rationale, anything going external
 - [AI/ML Product Specialist](personas/design-critique/ai-ml-product-specialist.md) · review persona · pressure-testing AI feature design beyond the happy path
 - [Typographer](personas/design-critique/typographer.md) · review persona · the type in any layout, print or screen, especially AI-generated UI, decks and documents where nobody actually set the type
