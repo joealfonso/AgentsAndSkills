@@ -89,3 +89,7 @@ Material reviewed: <screens / spec / prototype>
 - Phrase each follow-up as the question someone needs to answer, tied to a specific screen or spec line where possible.
 - If 3 or more of the 5 AI questions are open, add: "<n> of 5 AI questions are open. Worth running a full AI Readiness Review before this goes to build." and offer the `ai-readiness-review` skill.
 - No score and no verdict. That's by design.
+
+## Sources
+
+Each line's source (Nielsen's heuristics, WCAG 2.2, the HAX guidelines, PAIR) is in `references/sources.md`. When a follow-up cites a standard, use the criterion named there.

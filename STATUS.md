@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 ## Done
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-09
 
 ## In progress
 
-- Nothing.
+- UX sources, on branch `ace/ux-content-relevance-614656`, not committed yet. The Design Review Card has a new `references/sources.md` with a source for each line: Nielsen's heuristics, WCAG 2.2 criteria, the HAX guidelines and PAIR. Lines with no source say "practice". The usability test plan and the UX copy pass prompts got Sources sections, and The User Who Hates This says which heuristics it means. All sources were checked against the live pages on 2026-12-10.
 
 ## Next
 
@@ -21,6 +21,11 @@ Last updated: 2026-12-09
 - An empty `articles/` folder is left in the `repo-usage-article` worktree (the guardrails hook blocked removing it). Git ignores it, so it can go when the worktree is cleaned up.
 
 ## Open questions
+
+- The usability test plan numbers severity 1 = blocks, 4 = cosmetic. That's the reverse of Nielsen's scale. Flip it to match, or keep it?
+- ISO 9241-11:2018 (the definition of usability) isn't cited. iso.org refused the fetch (403), so I haven't checked its title or definition.
+- The "buttons say what will happen" copy rule still has no primary source.
+- `tools/design-review-card.html` has no sources. Link it to the new file?
 
 - Should `/start` copy the size check into the repos it sets up?
 - `scripts/README.md` says `test_guard.py` has 61 cases. It has 117. Fix, or generate the count in `build.py`?

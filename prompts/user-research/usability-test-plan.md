@@ -30,3 +30,10 @@ Include:
 
 Flag any task that tests the prototype's limits rather than the design.
 ```
+
+## Sources
+
+- Severity scale: adapted from Nielsen, J. (1994), [Severity Ratings for Usability Problems](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/). Nielsen's scale runs the other way (4 is a usability catastrophe, 1 is cosmetic, 0 is not a problem) and rates severity from frequency, impact and persistence. Say which direction you use when you share results.
+- Participants: Nielsen, J. (2000), [Why You Only Need to Test with 5 Users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/). About five per round for one user group. For several distinct groups, 3 to 4 per group. Several small rounds beat one big one.
+- Think-aloud: Nielsen, J. (2012), [Thinking Aloud: The #1 Usability Tool](https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/).
+- Tasks as goals, success levels, the unexpected-paths column and the segment list are common practice, not from one source.
