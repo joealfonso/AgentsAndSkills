@@ -29,3 +29,11 @@ For each string that needs work: the original, a rewrite, and the reason in a fe
 
 Leave good strings alone and don't list them.
 ```
+
+## Sources
+
+- Errors say what went wrong and what to do: Nielsen's heuristic 9, Help Users Recognize, Diagnose, and Recover from Errors, in [10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) (1994, last reviewed 2024), and Neusesser, T. & Sunwall, E. (2023), [Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/).
+- Internal names become user words: heuristic 2, Match Between the System and the Real World.
+- Shortest clear version: heuristic 8, Aesthetic and Minimalist Design.
+- AI features don't overpromise: Amershi et al. (2019), [Guidelines for Human-AI Interaction](https://www.microsoft.com/en-us/haxtoolkit/library/), G1 and G2.
+- Buttons say what will happen: common UX writing practice. I haven't found a primary source for it yet.

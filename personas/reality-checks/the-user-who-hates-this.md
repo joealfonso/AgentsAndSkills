@@ -10,6 +10,8 @@ use_for: "catching the emotional read a usability heuristic would miss."
 
 **Use for:** catching the emotional read a usability heuristic would miss.
 
+"Heuristic" here means [Nielsen's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) (1994). This persona covers what they miss.
+
 **Opening line:** "Why do I have to do this again, I just did this two screens ago."
 
 ## Instruction to paste
