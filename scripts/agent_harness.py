@@ -15,8 +15,13 @@ harness/controls.json is the whole harness. A control is one rule plus what back
 
   python3 scripts/agent_harness.py --check     static, no model: every control is well formed, its rule is
                                                in the prompt word for word, hook controls block what they
-                                               should and allow what they should
+                                               should and allow what they should. It also runs the ratchet:
+                                               an unbacked rule that isn't in harness/unbacked-baseline.json
+                                               fails, and so does a baselined one that's gone, so the list
+                                               only shrinks
   python3 scripts/agent_harness.py --audit     prompt lines no control backs: rules nobody has proven
+  python3 scripts/agent_harness.py --baseline  rewrite harness/unbacked-baseline.json from --audit. Run it
+                                               on purpose, and say in the PR why a new rule stays unbacked
   python3 scripts/agent_harness.py --prune     delete those lines from their source files, then run build.py
   python3 scripts/agent_harness.py --eval [ID] [-n 4]
                                                run each control's block and allow case n times with the rule
@@ -46,6 +51,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTROLS = ROOT / "harness" / "controls.json"
+BASELINE = ROOT / "harness" / "unbacked-baseline.json"
 BUILD = ROOT / "scripts" / "build.py"
 PERSONAS = ROOT / "personas"
 HOOK = ROOT / "plugins" / "dev-team" / "hooks" / "agent_hook.py"
@@ -253,6 +259,41 @@ def audit(controls, all_agents):
     return out
 
 
+def read_baseline():
+    return json.loads(BASELINE.read_text())["rules"] if BASELINE.exists() else {}
+
+
+def write_baseline(loose):
+    BASELINE.write_text(json.dumps({
+        "about": "Unbacked prompt rules that existed when the ratchet started (2026-12-09). --check fails on any "
+                 "unbacked rule not listed here, and on any listed one that's gone, so this list only shrinks. "
+                 "Regenerate with: python3 scripts/agent_harness.py --baseline",
+        "rules": {k: sorted(set(v)) for k, v in sorted(loose.items())},
+    }, indent=2, ensure_ascii=False) + "\n")
+
+
+def ratchet(loose, baseline):
+    """Unbacked rules against the baseline: (new ones, baselined ones that are gone), each as (agent, line)."""
+    new, gone = [], []
+    for name in sorted(set(loose) | set(baseline)):
+        now, was = set(loose.get(name, [])), set(baseline.get(name, []))
+        new += [(name, ln) for ln in sorted(now - was)]
+        gone += [(name, ln) for ln in sorted(was - now)]
+    return new, gone
+
+
+def ratchet_errors(new, gone):
+    out = [f"{name}: new rule with no control: {ln[:110]!r}" for name, ln in new]
+    out += [f"{name}: baselined rule is gone or now backed: {ln[:110]!r}" for name, ln in gone]
+    if new:
+        out.append("A new prompt rule needs a control in harness/controls.json (the real failure, a block case and "
+                   "an allow case), or take the line out. A reworded rule counts as new. To keep it unbacked on "
+                   "purpose, run --baseline and say why in the PR.")
+    if gone:
+        out.append("Run python3 scripts/agent_harness.py --baseline to take the gone rules off the list.")
+    return out
+
+
 def prune(controls, all_agents):
     gone = 0
     for name, lines in audit(controls, all_agents).items():
@@ -271,7 +312,8 @@ def prune(controls, all_agents):
         gone += len(lines)
         print(f"{src.relative_to(ROOT)}: deleted {len(lines)} unproven rules")
     subprocess.run([sys.executable, str(BUILD)], check=True)
-    print(f"{gone} rules deleted")
+    write_baseline(audit(controls, agents()))
+    print(f"{gone} rules deleted, {BASELINE.relative_to(ROOT)} rewritten")
 
 
 # ---- model runs ----
@@ -454,7 +496,7 @@ def expired(c, log, model):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for flag in ("check", "audit", "prune", "smoke", "usage", "sessions", "expired", "garden"):
+    for flag in ("check", "audit", "baseline", "prune", "smoke", "usage", "sessions", "expired", "garden"):
         ap.add_argument(f"--{flag}", action="store_true")
     ap.add_argument("--eval", nargs="*", metavar="ID")
     ap.add_argument("-n", type=int, default=4)
@@ -467,6 +509,24 @@ def main():
     if errors:
         print("\n".join(errors))
         sys.exit(1)
+
+    if args.baseline:
+        before = read_baseline()
+        loose = audit(controls, all_agents)
+        new, gone = ratchet(loose, before)
+        write_baseline(loose)
+        print(f"{BASELINE.relative_to(ROOT)}: {sum(len(set(v)) for v in loose.values())} unbacked rules, "
+              f"{len(new)} added, {len(gone)} removed")
+        for name, ln in new:
+            print(f"  + {name}: {ln[:110]}")
+        return
+    modes = (args.audit, args.prune, args.usage, args.sessions, args.expired, args.smoke, args.garden,
+             args.eval is not None)
+    if not any(modes):  # --check, or no flag: the ratchet is part of the static check
+        errors = ratchet_errors(*ratchet(audit(controls, all_agents), read_baseline()))
+        if errors:
+            print("\n".join(errors))
+            sys.exit(1)
 
     if args.garden:
         print_sessions(all_agents)
@@ -528,8 +588,9 @@ def main():
         if not args.smoke:
             CONTROLS.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
         sys.exit(1 if failed else 0)
-    if not any((args.audit, args.prune, args.usage, args.sessions, args.expired, args.smoke, args.eval is not None)):
-        print(f"ok: {len(controls)} controls, every one well formed, hook block/allow cases pass")
+    if not any(modes):
+        print(f"ok: {len(controls)} controls, every one well formed, hook block/allow cases pass, "
+              f"no unbacked rules beyond the baseline")
 
 
 if __name__ == "__main__":
