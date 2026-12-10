@@ -1,6 +1,6 @@
 # Agents and Skills
 
-My bank of AI skills, personas, agents and working rules. Everything here is plain Markdown, so it works in Claude Code, Claude Desktop/Cowork, claude.ai, or pasted into any other assistant.
+My bank of AI skills, personas, agents and working rules. I save useful things in a lot of places and struggle to find the right one when I need it. This is the one place where, over time, I add them, groom them, audit them, use them, and recall them when they're relevant. Everything here is plain Markdown, so it works in Claude Code, Claude Desktop/Cowork, claude.ai, or pasted into any other assistant.
 
 ## Start here: just ask
 
