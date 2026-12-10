@@ -8,5 +8,7 @@
 | [agent_harness.py](agent_harness.py) | The agent harness in [harness/](../harness): `--check` (static), `--garden` (real usage, expired controls, unbacked rules), `--eval` and `--smoke` (model runs), `--prune`. |
 | [test_agent_harness.py](test_agent_harness.py) | Block and allow cases for the agent hook, plus tests for rule cutting, control checks and expiry. |
 | [test_guard.py](test_guard.py) | 61 cases for the guardrails hook: what it should deny, ask about and allow, including the archive suggestions and delete exceptions. |
+| [check_claude_md.py](check_claude_md.py) | Fails if any `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md` or `AGENTS.md` is over 150 lines (`--max-lines N` to change it), and says what to move out. Comment lines count. Stdlib only, so another repo can copy it as is. |
+| [test_check_claude_md.py](test_check_claude_md.py) | Cases for the size check: the limit, each file name, the skipped folders, `--max-lines`, the fix-it message, and the bank's own templates. |
 
-CI ([`.github/workflows/check.yml`](../.github/workflows/check.yml)) runs `build.py --check`, `check_links.py`, `test_guard.py`, `test_agent_harness.py` and `agent_harness.py --check` on every push, plus JSON and plugin validation.
+CI ([`.github/workflows/check.yml`](../.github/workflows/check.yml)) runs `build.py --check`, `check_links.py`, `test_guard.py`, `test_agent_harness.py`, `agent_harness.py --check`, `test_check_claude_md.py` and `check_claude_md.py` on every push, plus JSON and plugin validation.
