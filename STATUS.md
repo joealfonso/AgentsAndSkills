@@ -8,11 +8,12 @@ Last updated: 2026-12-09
 - Rewrote the article around the repo's goal: I save things in many places and struggle to recall them, so this is where I add, groom, audit, use and recall them over time. The README's opening now states that goal (PR #21, merged).
 - Compared the repo against Jereme Evans's "Harness engineering patterns" (jereme.net, 2026-12-08). The app-architecture half (proto, contracts, command handlers, dead-letter queues) doesn't apply. The harness half mostly does, and the repo already covers checks with block/allow cases, hooks whose deny messages give the fix, regenerate-and-diff in CI, and rules that need a recorded failure and expire.
 - Spec review step and stop-patching rule in `templates/CLAUDE.md` and `templates/design-CLAUDE.md` (PR #20, merged).
+- CLAUDE.md size check: `scripts/check_claude_md.py` fails any CLAUDE.md, CLAUDE.local.md or AGENTS.md over 150 lines and lists how to cut it. 41 tests, in CI (PR #19, merged).
+- Unbacked-rule ratchet: `harness/unbacked-baseline.json` holds the 302 existing unbacked rules. `agent_harness.py --check` fails on a new or reworded unbacked rule, and on a listed one that's gone. `--baseline` rewrites the list on purpose (PR #22, merged). From here, a new line in any agent prompt needs a control or a deliberate `--baseline` change.
 
 ## In progress
 
-- CLAUDE.md size check: `scripts/check_claude_md.py` fails any CLAUDE.md, CLAUDE.local.md or AGENTS.md over 150 lines and lists how to cut it. 41 tests, in CI. PR #19, open.
-- Unbacked-rule ratchet: `harness/unbacked-baseline.json` holds the 302 existing unbacked rules. `agent_harness.py --check` fails on a new or reworded unbacked rule, and on a listed one that's gone. `--baseline` rewrites the list on purpose. Branch `ace/engineering-patterns-applicability-c0dfe9`, PR to come.
+- Nothing.
 
 ## Next
 
