@@ -4,7 +4,7 @@ Notes on what makes agent instructions work.
 
 ## CLAUDE.md
 
-Models follow roughly 150-200 instructions reliably. Spend them on what the agent can't work out by reading the code.
+Models follow roughly 150-200 instructions reliably. Spend them on what the agent can't work out by reading the code. [`scripts/check_claude_md.py`](../scripts/check_claude_md.py) fails any CLAUDE.md or AGENTS.md over 150 lines and says what to move out; copy it into a repo's CI to hold the line.
 
 **Always include**
 - Project overview (1-2 sentences)
