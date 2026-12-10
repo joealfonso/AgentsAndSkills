@@ -32,9 +32,10 @@ The main session plans, delegates and reviews. Subagents can't spawn other subag
 - Small change (one file, obvious fix, no new behavior): do it directly, then run the tests. No chain.
 - Anything bigger runs in this order:
   1. Spec. UI or flow work: designer. Everything else: spec-writer, with acceptance criteria.
-  2. Build: engineer, from the spec. If the cause of a bug isn't obvious, debugger finds it first.
-  3. Check: code-reviewer on the diff and test-writer against the spec, in parallel. engineer never reviews its own work.
-  4. FLAGS from either go back to engineer, then check again. Done when both are clean and the tests pass.
+  2. Spec review, before any code: code-reviewer reads the spec cold against the task, without the reasoning behind it, and looks for gaps, wrong assumptions and criteria no test could check. FLAGS go back to whoever wrote the spec. The worst defects are usually in the plan, and they cost least to fix here.
+  3. Build: engineer, from the spec. If the cause of a bug isn't obvious, debugger finds it first.
+  4. Check: code-reviewer on the diff and test-writer against the spec, in parallel. engineer never reviews its own work.
+  5. FLAGS from either go back to engineer, then check again. Done when both are clean and the tests pass. If a second round flags the same area again, stop patching: take the flags back to step 1, find what they have in common, and tell me before building again.
 - Extra agents, if their plugin is enabled: a11y-auditor after UI changes, playtester after game-rule changes, eval-writer before any LLM feature ships.
 - To review as a persona, say "review this as the burned-out engineer" (review-as skill). Those are reviewer roles. User personas are a different thing: keep them in docs/research/personas/.
 

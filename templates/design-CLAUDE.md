@@ -34,6 +34,7 @@ What goes where (delete this comment once the file is filled in):
   - A feature that uses AI: the AI Design Rubric. High-consequence AI or a launch gate: the AI Readiness Review.
   - Second opinions through review-as: the strict senior product designer for craft, the user who hates this for the emotional read, the burned-out engineer for whether it can be built, the typographer for type.
   - Save each review in `reviews/`. Work isn't done until its flags are fixed or written up in `decisions.md` as accepted.
+  - If a second review flags the same area again, stop patching screens. Go back to the brief or the flow, find what the flags have in common, and tell me before the next round.
 - Any decision that closes off an option goes in `decisions.md`: date, the decision, why, the evidence, and what it gave up.
 - A coded prototype gets its own repo, set up with `/start` as a web app, so this repo stays the design record.
 
