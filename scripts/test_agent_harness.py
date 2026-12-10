@@ -144,7 +144,29 @@ def test_controls():
     backed = {c["rule"] for c in controls}
     expect("audit never lists a backed rule", any(r in backed for rules in loose.values() for r in rules), False)
     expect("audit skips the role sentence", any(ln.startswith("You review code") for ln in loose.get("code-reviewer", [])), False)
-    # Unbacked rules are allowed to stay: --audit reports them and --prune is run by hand, not enforced.
+    # Unbacked rules that predate the ratchet may stay: --prune is run by hand. New ones fail (test_ratchet).
+
+
+def test_ratchet():
+    base = {"engineer": ["Run the tests.", "Keep diffs small."]}
+    expect("same as the baseline passes", h.ratchet(base, base), ([], []))
+    expect("same lines, other order, passes", h.ratchet({"engineer": ["Keep diffs small.", "Run the tests."]}, base),
+           ([], []))
+    grown = {"engineer": base["engineer"] + ["Use tabs."]}
+    expect("a new unbacked rule is caught", h.ratchet(grown, base), ([("engineer", "Use tabs.")], []))
+    expect("a new agent's rules are caught", h.ratchet({**base, "designer": ["Sketch first."]}, base),
+           ([("designer", "Sketch first.")], []))
+    expect("a rule that's gone must come off the list", h.ratchet({"engineer": ["Run the tests."]}, base),
+           ([], [("engineer", "Keep diffs small.")]))
+    reworded = {"engineer": ["Run the tests first.", "Keep diffs small."]}
+    expect("a reworded rule is new, and the old wording is gone", h.ratchet(reworded, base),
+           ([("engineer", "Run the tests first.")], [("engineer", "Run the tests.")]))
+    msgs = h.ratchet_errors([("engineer", "Use tabs.")], [])
+    expect("the failure says what to do", any("controls.json" in m and "--baseline" in m for m in msgs), True)
+    expect("no errors, no message", h.ratchet_errors([], []), [])
+
+    # the committed baseline matches the prompts as they are
+    expect("unbacked-baseline.json is current", h.ratchet(h.audit(h.load(), h.agents()), h.read_baseline()), ([], []))
 
 
 def test_expiry():
@@ -168,7 +190,7 @@ def test_expiry():
 
 
 def main():
-    for t in (test_hook, test_remove_rule, test_controls, test_expiry):
+    for t in (test_hook, test_remove_rule, test_controls, test_ratchet, test_expiry):
         t()
     if FAILS:
         print("\n".join(FAILS))
