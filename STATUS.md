@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-10
+Last updated: 2026-12-13
 
 ## Done
 
@@ -13,6 +13,7 @@ Last updated: 2026-12-10
 
 ## In progress
 
+- Claude Code feature reminders, on branch `ace/feature-reminders-0e4130`, not committed yet. `claude-code/feature-reminders.md` lists seven features (`/skill-doctor`, `/diff`, `claude plugin eval`, `@` sessions, `/fork`, `/goal`, Concise style) and when each is for, checked against the installed 2.1.296 on 2026-12-13. A short "Claude Code features" block is in `templates/user-CLAUDE.md` and already copied into the live `~/.claude/CLAUDE.md`, so any session names the right one when it fits.
 - UX sources, on branch `ace/ux-content-relevance-614656`, not committed yet. The Design Review Card has a new `references/sources.md` with a source for each line: Nielsen's heuristics, WCAG 2.2 criteria, the HAX guidelines and PAIR. Lines with no source say "practice". The usability test plan and the UX copy pass prompts got Sources sections, and The User Who Hates This says which heuristics it means. All sources were checked against the live pages on 2026-12-10.
 
 ## Next

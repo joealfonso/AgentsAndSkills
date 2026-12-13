@@ -5,6 +5,7 @@ Notes, patterns and pointers for how I set up and run Claude Code.
 | File | What it is |
 |---|---|
 | [setup-patterns.md](setup-patterns.md) | Patterns for a mature Claude Code setup: hooks over prose rules, a tracker as the system of record, model tiers, a cheap judgment model, typed memory, domain MCP servers, and verification |
+| [feature-reminders.md](feature-reminders.md) | Seven Claude Code features I want to use more (`/skill-doctor`, `/diff`, `claude plugin eval`, `@` sessions, `/fork`, `/goal`, Concise style) and the moment each one is for. The user CLAUDE.md template carries the short version so Claude reminds me |
 | [prompt-caching.md](prompt-caching.md) | Notes from the Claude Code team's post on prompt caching: why the cache is a prefix match, what that changes in a session (no model switches, updates in messages), and what to check when building on the Claude API |
 
 ## Claude Code pieces elsewhere in this repo

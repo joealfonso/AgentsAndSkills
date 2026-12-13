@@ -22,6 +22,18 @@
 
 - Each feature gets its own git worktree and its own branch, cut from the latest `origin/main`. Don't put two features in one branch or one worktree.
 
+## Claude Code features
+
+When one of these fits the moment, name it in one line, then carry on. Don't repeat one I've passed on this session.
+
+- Sessions feel heavy, or a skill seems never to fire: `/skill-doctor`.
+- I'd rather watch edits land than read them after: `/diff` (live panel in fullscreen).
+- Building or changing a plugin: `claude plugin eval`, which compares against a no-plugin baseline.
+- Another session has findings I'd otherwise retell: `@` that session by name.
+- A side task needs this context but shouldn't block it: `/fork`.
+- A task with a checkable done state keeps stopping early: `/goal <condition>`.
+- Replies are long and I'm skimming: the Concise output style.
+
 ## Working with agents
 
 - In a repo with the dev-team agents, engineer never reviews its own work: code-reviewer and test-writer check it.
