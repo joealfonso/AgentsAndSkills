@@ -20,6 +20,7 @@ Last updated: 2026-12-20
 
 ## Next
 
+- Claude usage audit (`claude-usage-audit.md`, spend from Apr 16 to Dec 5, 2026) is pushed on its own branch, `ace/claude-usage-audit`, with no PR yet. Open one or keep it as a branch.
 - Pick where the article gets published. If it ends up linked from the README or the site, bring the final version back into this repo.
 - An empty `articles/` folder is left in the `repo-usage-article` worktree (the guardrails hook blocked removing it). Git ignores it, so it can go when the worktree is cleaned up.
 
@@ -35,4 +36,3 @@ Last updated: 2026-12-20
 - A second-model review (the article's cross-company reviewer) through the gemini MCP, which failed to connect on 2026-12-09.
 - This repo has no CLAUDE.md of its own with the verify commands (the five CI steps).
 - Should game-team's art-director check DESIGN.md against design-md-specifics when it drafts one? Its list (vision, palette, shapes, shading, HUD, do/don't, banned looks, intake checklist) overlaps on don'ts only.
-- `bed33b4` ("Add claude-usage-audit.md") is on local `main` but not on origin. It was left out of the design-md-specifics PR. Push it on its own branch, or drop it?
