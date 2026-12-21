@@ -20,7 +20,7 @@ Last updated: 2026-12-20
 
 ## Next
 
-- Claude usage audit (`claude-usage-audit.md`, spend from Apr 16 to Dec 5, 2026) is pushed on its own branch, `ace/claude-usage-audit`, with no PR yet. Open one or keep it as a branch.
+- Claude usage audit (`claude-usage-audit.md`, spend from Apr 16 to Dec 5, 2026) is in PR #27, open. Once it merges, reset local `main` to `origin/main`: local `main` still holds the original commit (`bed33b4`).
 - Pick where the article gets published. If it ends up linked from the README or the site, bring the final version back into this repo.
 - An empty `articles/` folder is left in the `repo-usage-article` worktree (the guardrails hook blocked removing it). Git ignores it, so it can go when the worktree is cleaned up.
 
