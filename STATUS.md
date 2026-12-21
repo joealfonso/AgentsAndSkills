@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-20
 
 ## Done
 
@@ -10,14 +10,17 @@ Last updated: 2026-12-13
 - Spec review step and stop-patching rule in `templates/CLAUDE.md` and `templates/design-CLAUDE.md` (PR #20, merged).
 - CLAUDE.md size check: `scripts/check_claude_md.py` fails any CLAUDE.md, CLAUDE.local.md or AGENTS.md over 150 lines and lists how to cut it. 41 tests, in CI (PR #19, merged).
 - Unbacked-rule ratchet: `harness/unbacked-baseline.json` holds the 302 existing unbacked rules. `agent_harness.py --check` fails on a new or reworded unbacked rule, and on a listed one that's gone. `--baseline` rewrites the list on purpose (PR #22, merged). From here, a new line in any agent prompt needs a control or a deliberate `--baseline` change.
+- Claude Code feature reminders, PR #25, merged. `claude-code/feature-reminders.md` lists seven features (`/skill-doctor`, `/diff`, `claude plugin eval`, `@` sessions, `/fork`, `/goal`, Concise style) and when each is for, checked against the installed 2.1.296 on 2026-12-13. A short "Claude Code features" block is in `templates/user-CLAUDE.md` and already copied into the live `~/.claude/CLAUDE.md`, so any session names the right one when it fits.
+- UX sources, PR #23, merged. The Design Review Card has a new `references/sources.md` with a source for each line: Nielsen's heuristics, WCAG 2.2 criteria, the HAX guidelines and PAIR. Lines with no source say "practice". The usability test plan and the UX copy pass prompts got Sources sections, and The User Who Hates This says which heuristics it means. All sources were checked against the live pages on 2026-12-10.
+- DESIGN.md specifics rule: `rules/design-md-specifics.md` lists the five things a DESIGN.md needs (type with numbers, a layout per section, motion as events, real copy, specific don'ts). Listed in both READMEs, the design-guide catalog and `templates/CLAUDE.md`. Branch `ace/design-md-rules-4d6598`, PR open.
 
 ## In progress
 
-- Claude Code feature reminders, on branch `ace/feature-reminders-0e4130`, not committed yet. `claude-code/feature-reminders.md` lists seven features (`/skill-doctor`, `/diff`, `claude plugin eval`, `@` sessions, `/fork`, `/goal`, Concise style) and when each is for, checked against the installed 2.1.296 on 2026-12-13. A short "Claude Code features" block is in `templates/user-CLAUDE.md` and already copied into the live `~/.claude/CLAUDE.md`, so any session names the right one when it fits.
-- UX sources, on branch `ace/ux-content-relevance-614656`, not committed yet. The Design Review Card has a new `references/sources.md` with a source for each line: Nielsen's heuristics, WCAG 2.2 criteria, the HAX guidelines and PAIR. Lines with no source say "practice". The usability test plan and the UX copy pass prompts got Sources sections, and The User Who Hates This says which heuristics it means. All sources were checked against the live pages on 2026-12-10.
+- Nothing.
 
 ## Next
 
+- Claude usage audit (`claude-usage-audit.md`, spend from Apr 16 to Dec 5, 2026) is in PR #27, open. Once it merges, reset local `main` to `origin/main`: local `main` still holds the original commit (`bed33b4`).
 - Pick where the article gets published. If it ends up linked from the README or the site, bring the final version back into this repo.
 - An empty `articles/` folder is left in the `repo-usage-article` worktree (the guardrails hook blocked removing it). Git ignores it, so it can go when the worktree is cleaned up.
 
@@ -32,3 +35,4 @@ Last updated: 2026-12-13
 - `scripts/README.md` says `test_guard.py` has 61 cases. It has 117. Fix, or generate the count in `build.py`?
 - A second-model review (the article's cross-company reviewer) through the gemini MCP, which failed to connect on 2026-12-09.
 - This repo has no CLAUDE.md of its own with the verify commands (the five CI steps).
+- Should game-team's art-director check DESIGN.md against design-md-specifics when it drafts one? Its list (vision, palette, shapes, shading, HUD, do/don't, banned looks, intake checklist) overlaps on don'ts only.

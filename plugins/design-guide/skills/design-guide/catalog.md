@@ -229,6 +229,7 @@ Not placed in a stage, still worth matching.
 - kb-curator · installed skill `kb-curator` from the `daily-ops` plugin, personal setup · Weekly maintenance pass on the personal knowledge base MCP: archive clear duplicates, normalize tags, flag stale items for review
 - morning-briefing · installed skill `morning-briefing` from the `daily-ops` plugin, personal setup · Short morning briefing of today's calendar plus unread email that actually needs attention
 - [Files: archive, don't delete](rules/archive-dont-delete.md) · CLAUDE.md rule · Paste into CLAUDE.md for any project where losing a file would hurt
+- [UI: DESIGN.md says it in numbers, not adjectives](rules/design-md-specifics.md) · CLAUDE.md rule · Paste into a front-end project's CLAUDE.md
 - [Git: branches and PRs, never straight to main](rules/git-branch-workflow.md) · CLAUDE.md rule · Paste into a project's CLAUDE.md when `main` deploys to production
 - [Processes: stop by exact PID, never by pattern](rules/kill-by-pid.md) · CLAUDE.md rule · Paste into CLAUDE.md for any project with dev servers, and repeat it in every subagent brief that might restart one
 - [Agents: pick the model by the job](rules/model-by-task.md) · CLAUDE.md rule · Paste into CLAUDE.md for any project that uses subagents or background sessions
